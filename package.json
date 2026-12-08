@@ -1,16 +1,30 @@
 {
-  "name": "runcrew-dora-metrics",
+  "name": "@hc1ab/runcrew-dora-metrics",
   "version": "1.0.0",
-  "private": true,
-  "description": "RunCrew 프로젝트의 DORA 4대 지표 수집 도구와 대시보드",
+  "description": "GitHub Deployments와 incident 이슈로 DORA 4대 지표를 계산하는 CLI·라이브러리 (RunCrew)",
   "type": "module",
   "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/HC1ab/example_RunCrew.git"
   },
+  "homepage": "https://github.com/HC1ab/example_RunCrew#-dora-metrics",
   "engines": {
     "node": ">=20.19"
+  },
+  "bin": {
+    "runcrew-dora-metrics": "scripts/dora-metrics.mjs"
+  },
+  "exports": {
+    ".": "./scripts/dora/metrics.mjs",
+    "./github": "./scripts/dora/github.mjs"
+  },
+  "files": [
+    "scripts/dora-metrics.mjs",
+    "scripts/dora/"
+  ],
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
   },
   "scripts": {
     "lint": "eslint .",
