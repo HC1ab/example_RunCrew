@@ -1,0 +1,60 @@
+name: Publish Package
+
+# DORA 지표 도구를 GitHub Packages(npm 레지스트리)에 배포한다.
+# - 버전 태그(v1.0.1 등) push 시 자동 배포
+# - 수동 실행 시 main의 package.json 버전을 배포 (이미 배포된 버전이면 실패)
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: publish-package
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # registry-url과 scope를 주면 NODE_AUTH_TOKEN을 쓰는 .npmrc가 만들어진다
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+          scope: "@hc1ab"
+
+      # 태그와 package.json 버전이 다르면 엉뚱한 버전이 배포되므로 먼저 막는다
+      - name: Check tag matches package version
+        if: github.ref_type == 'tag'
+        run: |
+          PKG_VERSION="v$(node -p "require('./package.json').version")"
+          if [ "$PKG_VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::태그 $GITHUB_REF_NAME 와 package.json 버전 $PKG_VERSION 가 다릅니다"
+            exit 1
+          fi
+
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+
+      - name: Publish to GitHub Packages
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Summary
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          {
+            echo "## 📦 ${NAME}@${VERSION} 배포 완료"
+            echo
+            echo '```bash'
+            echo "npm install ${NAME}@${VERSION} --registry=https://npm.pkg.github.com"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
