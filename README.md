@@ -84,6 +84,31 @@ Test Matrix = Node 20 / 22 / 24 × Ubuntu / Windows / macOS
 - **최적화 측정 결과**: [CI 최적화 전후 비교 리포트](docs/ci-optimization-report.md)
 - 코드: [`scripts/dora/`](scripts/dora/) (지표 계산·수집), [`dashboard/index.html`](dashboard/index.html) (Chart.js 대시보드), [`test/`](test/) (단위 테스트)
 
+## 📦 패키지로 사용하기
+
+DORA 지표 도구는 GitHub Packages에 npm 패키지 **`@hc1ab/runcrew-dora-metrics`** 로 배포됩니다 ([`publish-package.yml`](.github/workflows/publish-package.yml), 버전 태그 push 시 자동 배포).
+
+GitHub Packages의 npm 레지스트리는 공개 패키지도 설치할 때 인증이 필요합니다. `read:packages` 권한이 있는 토큰을 준비하세요.
+
+```bash
+# ~/.npmrc
+@hc1ab:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=<read:packages 권한 토큰>
+```
+
+```bash
+# CLI로 실행
+REPO=owner/repo GITHUB_TOKEN=<token> npx @hc1ab/runcrew-dora-metrics
+
+# 라이브러리로 사용
+npm install @hc1ab/runcrew-dora-metrics
+```
+
+```js
+import { computeReport, levels } from "@hc1ab/runcrew-dora-metrics";
+import { createClient, collectDeployments } from "@hc1ab/runcrew-dora-metrics/github";
+```
+
 ## 📂 프로젝트 구조
 
 ```
