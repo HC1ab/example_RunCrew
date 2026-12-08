@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 // DORA 4대 지표 수집 진입점
 //
 // GitHub API에서 배포·incident를 모아 metrics/dora.json, metrics/dora-history.json을 갱신한다.
