@@ -5,9 +5,13 @@ name: Dependabot Auto Merge
 # |-----------------------------------|------------------------------|
 # | patch (모든 의존성)                | 자동 머지                    |
 # | minor (개발 의존성, GitHub Actions) | 자동 머지                    |
-# | 보안 업데이트 (major 제외)          | 자동 머지                    |
-# | minor (운영 의존성)                 | 수동 리뷰                    |
+# | minor (간접 의존성: lockfile만 변경) | 자동 머지                    |
+# | minor (운영 직접 의존성)            | 수동 리뷰                    |
 # | major                             | 수동 리뷰 + 안내 댓글        |
+#
+# 보안 업데이트(취약점 수정 PR)를 따로 구분하지 않는 이유: fetch-metadata의 ghsa-id는
+# Dependabot 알림 API를 조회해야 채워지는데 GITHUB_TOKEN에는 그 권한이 없어 항상 비어 있다.
+# 보안 PR은 대부분 간접 의존성의 patch/minor라 위 규칙으로 자동 머지되고, major면 수동 리뷰로 간다.
 #
 # "자동 머지"는 GitHub auto-merge를 켜는 것이라, main 보호 규칙의 필수 체크(`CI Result`)가
 # 통과해야만 실제로 머지된다. 테스트가 깨지는 업데이트는 머지되지 않는다.
@@ -33,17 +37,17 @@ jobs:
           UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
           DEP_TYPE: ${{ steps.meta.outputs.dependency-type }}
           ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
-          GHSA: ${{ steps.meta.outputs.ghsa-id }}
         run: |
           decision=manual
           case "$UPDATE_TYPE" in
             version-update:semver-patch) decision=auto ;;
             version-update:semver-minor)
-              if [ "$DEP_TYPE" = "direct:development" ] || [ "$ECOSYSTEM" = "github_actions" ]; then decision=auto; fi ;;
+              case "$DEP_TYPE:$ECOSYSTEM" in
+                direct:development:*|indirect:*|*:github_actions) decision=auto ;;
+              esac ;;
           esac
-          if [ -n "$GHSA" ] && [ "$UPDATE_TYPE" != "version-update:semver-major" ]; then decision=auto; fi
           echo "decision=$decision" >> "$GITHUB_OUTPUT"
-          echo "update=$UPDATE_TYPE dependency=$DEP_TYPE ecosystem=$ECOSYSTEM ghsa=${GHSA:-none} → $decision" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "update=$UPDATE_TYPE dependency=$DEP_TYPE ecosystem=$ECOSYSTEM → $decision" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Enable auto-merge
         if: steps.decide.outputs.decision == 'auto'
