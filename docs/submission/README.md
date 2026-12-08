@@ -17,7 +17,7 @@
 | 11 | Feature Flags · 점진적 배포 | — | ⬜ 미진행 | — |
 | 12 | Shift-Left 테스트 자동화 | — | ⬜ 미진행 | — |
 | 13 | Lean Startup 실험 운영 | — | ⬜ 미진행 | — |
-| 18 (추가) | 과제 5. BML 기반 Lean PRD Skill | https://github.com/HC1ab/runcrew-lean-prd | ✅ (태그 전) | [assignment5-lean-prd.md](assignment5-lean-prd.md) |
+| 18 (추가) | 과제 5. BML 기반 Lean PRD Skill | https://github.com/HC1ab/runcrew-lean-prd (태그 `v1.0`) | ✅ | [assignment5-lean-prd.md](assignment5-lean-prd.md) |
 
 ## 공통 참고
 
