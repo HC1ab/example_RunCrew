@@ -134,6 +134,32 @@ docker run --rm -e REPO=owner/repo -e GITHUB_TOKEN=<token> -v "$PWD/out:/out" gh
 
 실제 처리 사례: 취약점 탐지 → [이슈 #60](https://github.com/HC1ab/example_RunCrew/issues/60) → Dependabot 보안 PR [#64](https://github.com/HC1ab/example_RunCrew/pull/64) 자동 머지 → 재스캔 0건 → 이슈 자동 종료
 
+## 🌐 멀티 플랫폼 배포
+
+실행 형태에 맞춰 플랫폼을 나눴습니다. 이유와 Docker 이미지 파이프라인 전략은 [ADR-0007](docs/adr/0007-multi-platform-deployment-strategy.md)에 있습니다.
+
+| 대상 | 플랫폼 | 라이브 URL | 워크플로우 |
+|---|---|---|---|
+| 대시보드 (운영) | GitHub Pages | https://hc1ab.github.io/example_RunCrew/ | [`ci.yml`](.github/workflows/ci.yml) Deploy |
+| 대시보드 (PR 프리뷰) | Cloudflare Pages | `https://pr-<번호>.runcrew-dashboard.pages.dev` (PR 댓글) | [`ci.yml`](.github/workflows/ci.yml) Preview |
+| DORA API (서버리스) | Cloudflare Workers | [`cloudflare-workers` 환경](https://github.com/HC1ab/example_RunCrew/deployments/cloudflare-workers) | [`deploy-worker.yml`](.github/workflows/deploy-worker.yml) |
+| 수집기 이미지 | GHCR + GitHub Actions | `ghcr.io/hc1ab/runcrew-dora-metrics` | [`docker.yml`](.github/workflows/docker.yml) |
+
+**DORA API** ([`worker/`](worker/src/index.mjs))
+
+| 경로 | 용도 |
+|---|---|
+| `GET /health` | 살아 있는지 확인. 배포된 커밋 SHA(`version`)를 돌려줌 |
+| `GET /ready` | 지표를 읽을 수 있고 48시간 안에 갱신됐으면 200, 아니면 503 |
+| `GET /api/metrics` | `dora.json`을 CORS·5분 캐시와 함께 제공 |
+
+**헬스체크와 모니터링**
+
+- 배포 직후: `/health`가 **새 커밋 SHA**로 응답할 때까지 확인하고, 아니면 배포 실패로 처리 (`wrangler rollback`으로 복구)
+- 운영 중: [`uptime.yml`](.github/workflows/uptime.yml)이 30분마다 Pages·`/health`·`/ready`를 확인. 실패하면 `incident` 이슈를 열고 Discord로 알림, 회복되면 자동으로 닫음 → DORA MTTR에 반영
+- 로그: Workers Logs(Observability) 활성화. 원본 오류·지표 지연은 `console.error/warn`으로 남김
+- 필요한 Secret: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (없으면 프리뷰·Worker 배포 단계를 건너뜀)
+
 ## 📂 프로젝트 구조
 
 ```

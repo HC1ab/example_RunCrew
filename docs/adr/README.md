@@ -12,6 +12,7 @@
 | [0004](0004-deploy-only-on-code-or-site-changes.md) | 코드나 대시보드가 바뀐 경우에만 배포한다 | 승인됨 | 2026-11-14 |
 | [0005](0005-cache-node-modules-instead-of-npm-cache.md) | npm 다운로드 캐시 대신 node_modules를 캐시한다 | 승인됨 | 2026-11-14 |
 | [0006](0006-store-metrics-on-data-branch.md) | 자동 생성 지표는 dora-metrics 데이터 브랜치에 저장한다 | 승인됨 | 2026-11-14 |
+| [0007](0007-multi-platform-deployment-strategy.md) | 실행 형태별로 배포 플랫폼을 나누고, Docker 이미지는 한 번 빌드해 승격한다 | 승인됨 | 2026-12-08 |
 
 ## 새 ADR 작성하기
 
