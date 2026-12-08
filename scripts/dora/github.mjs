@@ -9,7 +9,7 @@ const API_URL = "https://api.github.com";
 const PAGE_SIZE = 100;
 
 // fetchImpl을 주입받아 테스트에서 가짜 응답을 쓸 수 있게 한다
-export function createClient({ repo, token, fetchImpl = fetch, maxPages = 10 }) {
+export function createClient({ repo, token, fetchImpl = fetch, maxPages = 10, warn = console.warn }) {
   async function get(path) {
     const res = await fetchImpl(`${API_URL}/repos/${repo}${path}`, {
       headers: {
@@ -28,8 +28,10 @@ export function createClient({ repo, token, fetchImpl = fetch, maxPages = 10 }) 
     for (let page = 1; page <= maxPages; page++) {
       const batch = await get(`${path}${sep}per_page=${PAGE_SIZE}&page=${page}`);
       items.push(...batch);
-      if (batch.length < PAGE_SIZE) break;
+      if (batch.length < PAGE_SIZE) return items;
     }
+    // 마지막 페이지까지 가득 찼다면 뒤에 결과가 더 있을 수 있다. 조용히 자르면 지표가 틀려도 원인을 못 찾는다
+    warn(`[dora] ${path}: ${maxPages}페이지(${maxPages * PAGE_SIZE}건) 상한에 도달해 이후 결과는 읽지 않았습니다`);
     return items;
   }
 

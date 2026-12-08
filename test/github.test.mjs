@@ -38,6 +38,28 @@ describe("createClient", () => {
     assert.equal(calls.length, 2);
   });
 
+  it("페이지 상한까지 가득 차면 경고를 남긴다", async () => {
+    const full = Array.from({ length: 100 }, (_, i) => ({ id: i }));
+    const { impl } = fakeFetch({
+      "/items?per_page=100&page=1": full,
+      "/items?per_page=100&page=2": full,
+    });
+    const warnings = [];
+    const client = createClient({ repo: "o/r", token: "t", fetchImpl: impl, maxPages: 2, warn: (m) => warnings.push(m) });
+    const items = await client.getAll("/items");
+    assert.equal(items.length, 200);
+    assert.equal(warnings.length, 1);
+    assert.match(warnings[0], /2페이지\(200건\) 상한/);
+  });
+
+  it("마지막 페이지가 덜 차면 경고하지 않는다", async () => {
+    const { impl } = fakeFetch({ "/items?per_page=100&page=1": [{ id: 1 }] });
+    const warnings = [];
+    const client = createClient({ repo: "o/r", token: "t", fetchImpl: impl, warn: (m) => warnings.push(m) });
+    await client.getAll("/items");
+    assert.equal(warnings.length, 0);
+  });
+
   it("API 오류는 상태 코드와 경로를 담아 던진다", async () => {
     const { impl } = fakeFetch({});
     const client = createClient({ repo: "o/r", token: "t", fetchImpl: impl });

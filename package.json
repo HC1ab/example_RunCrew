@@ -1,6 +1,6 @@
 {
   "name": "@hc1ab/runcrew-dora-metrics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "GitHub Deployments와 incident 이슈로 DORA 4대 지표를 계산하는 CLI·라이브러리 (RunCrew)",
   "type": "module",
   "license": "MIT",
