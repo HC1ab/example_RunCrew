@@ -24,22 +24,11 @@ https://github.com/HC1ab/runcrew-lean-prd
 | Skill 호출 기록 | [docs/skill-session.md](https://github.com/HC1ab/runcrew-lean-prd/blob/main/docs/skill-session.md) |
 | 가점: PR마다 검증 | [validate-prd.yml](https://github.com/HC1ab/runcrew-lean-prd/blob/main/.github/workflows/validate-prd.yml) |
 
-## 🙋 태그 전에 직접 할 것 (점수 영향 큼)
+## 제출 상태
 
-1. **검토 메모 직접 추가** — `docs/prd/11-bml-log.md` 맨 아래 "검토 메모" 표에 **본인이 읽고 판단한 내용 2~3줄**을 추가합니다. 지금 있는 행은 모두 "AI 자체 검토"라고 표시되어 있어서, 사람의 검토 흔적이 없으면 Part B가 **최대 50%** 로 제한될 수 있습니다. 예:
-
-   | 날짜 | 파일 | 무엇을 | 왜 |
-   |---|---|---|---|
-   | 2026-12-0X | 02 | 첫 10명 채널을 우리 학과 러닝 동아리로 구체화 | 실제로 연락할 수 있는 집단이라서 |
-   | 2026-12-0X | 05 | M3 목표 40%가 적절한지 확인, 유지 | 근거는 없지만 첫 사이클 보정 예정이라 유지 |
-
-2. **태그 찍기**
-
-   ```bash
-   git -C D:/001_ProjectFiles/runcrew-lean-prd pull
-   git -C D:/001_ProjectFiles/runcrew-lean-prd tag -a v1.0 -m "과제 5 최종 제출"
-   git -C D:/001_ProjectFiles/runcrew-lean-prd push origin v1.0
-   ```
+- `v1.0` 태그: 2026-12-08, 커밋 `7e415df` — [태그 보기](https://github.com/HC1ab/runcrew-lean-prd/tree/v1.0)
+- LMS에는 `https://github.com/HC1ab/runcrew-lean-prd` 와 태그 `v1.0`을 함께 제출합니다
+- 본인 검토 메모 3건 기록 (M2 목표 유지, MVP 최대 리스크 = 매칭 실패, Cycle 1 결정 동의) — [11-bml-log 검토 메모](https://github.com/HC1ab/runcrew-lean-prd/blob/v1.0/docs/prd/11-bml-log.md)
 
 ## 알려진 감점 요인
 
