@@ -1,6 +1,6 @@
 # DORA 지표 수집 CLI 이미지 (ghcr.io/hc1ab/runcrew-dora-metrics)
 # 사용: docker run --rm -e REPO=owner/repo -e GITHUB_TOKEN=... -v "$PWD/out:/out" ghcr.io/hc1ab/runcrew-dora-metrics
-FROM node:22-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
