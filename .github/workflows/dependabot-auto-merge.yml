@@ -1,0 +1,63 @@
+name: Dependabot Auto Merge
+
+# Dependabot PR 자동 머지 정책
+# | 업데이트                          | 처리                         |
+# |-----------------------------------|------------------------------|
+# | patch (모든 의존성)                | 자동 머지                    |
+# | minor (개발 의존성, GitHub Actions) | 자동 머지                    |
+# | 보안 업데이트 (major 제외)          | 자동 머지                    |
+# | minor (운영 의존성)                 | 수동 리뷰                    |
+# | major                             | 수동 리뷰 + 안내 댓글        |
+#
+# "자동 머지"는 GitHub auto-merge를 켜는 것이라, main 보호 규칙의 필수 체크(`CI Result`)가
+# 통과해야만 실제로 머지된다. 테스트가 깨지는 업데이트는 머지되지 않는다.
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  auto-merge:
+    if: github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Decide
+        id: decide
+        env:
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          DEP_TYPE: ${{ steps.meta.outputs.dependency-type }}
+          ECOSYSTEM: ${{ steps.meta.outputs.package-ecosystem }}
+          GHSA: ${{ steps.meta.outputs.ghsa-id }}
+        run: |
+          decision=manual
+          case "$UPDATE_TYPE" in
+            version-update:semver-patch) decision=auto ;;
+            version-update:semver-minor)
+              if [ "$DEP_TYPE" = "direct:development" ] || [ "$ECOSYSTEM" = "github_actions" ]; then decision=auto; fi ;;
+          esac
+          if [ -n "$GHSA" ] && [ "$UPDATE_TYPE" != "version-update:semver-major" ]; then decision=auto; fi
+          echo "decision=$decision" >> "$GITHUB_OUTPUT"
+          echo "update=$UPDATE_TYPE dependency=$DEP_TYPE ecosystem=$ECOSYSTEM ghsa=${GHSA:-none} → $decision" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Enable auto-merge
+        if: steps.decide.outputs.decision == 'auto'
+        run: gh pr merge --auto --merge "$PR_URL"
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Ask for manual review
+        if: steps.decide.outputs.decision == 'manual'
+        run: |
+          gh pr comment "$PR_URL" --body "🔍 자동 머지 정책 대상이 아닙니다 (\`$UPDATE_TYPE\`, \`$DEP_TYPE\`). 변경 내역(Release notes)을 확인하고 직접 리뷰해 주세요."
+        env:
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          UPDATE_TYPE: ${{ steps.meta.outputs.update-type }}
+          DEP_TYPE: ${{ steps.meta.outputs.dependency-type }}
