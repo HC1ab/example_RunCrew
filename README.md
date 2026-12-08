@@ -123,6 +123,17 @@ docker run --rm -e REPO=owner/repo -e GITHUB_TOKEN=<token> -v "$PWD/out:/out" gh
 | `latest`, `sha-xxxxxxx` | main에 스크립트·Dockerfile 변경이 머지될 때 |
 | `1.0.1`, `1.0` | 버전 태그 `v1.0.1` push 시 |
 
+## 🔒 의존성 보안 자동화
+
+| 구성 | 정책 |
+|---|---|
+| [Dependabot](.github/dependabot.yml) | npm·GitHub Actions·Docker를 매주 월요일 09:00 (KST) 확인. ESLint 관련 패키지, Actions는 각각 PR 하나로 그룹 |
+| [자동 머지](.github/workflows/dependabot-auto-merge.yml) | patch 전부, minor는 개발 의존성·간접 의존성·Actions만 auto-merge. 운영 직접 의존성 minor와 모든 major는 수동 리뷰 댓글. 자동 머지도 필수 체크 `CI Result`를 통과해야 머지됨 |
+| [보안 스캔](.github/workflows/security-audit.yml) | `npm audit`를 매일 실행해 `security` 라벨 이슈 하나를 생성·갱신, 0건이면 자동으로 닫음 |
+| 저장소 설정 | Dependabot alerts·security updates, auto-merge 허용 |
+
+실제 처리 사례: 취약점 탐지 → [이슈 #60](https://github.com/HC1ab/example_RunCrew/issues/60) → Dependabot 보안 PR [#64](https://github.com/HC1ab/example_RunCrew/pull/64) 자동 머지 → 재스캔 0건 → 이슈 자동 종료
+
 ## 📂 프로젝트 구조
 
 ```
