@@ -1,0 +1,9 @@
+name = "runcrew-dora-api"
+main = "src/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+# Workers Logs: console.log/warn/error와 요청 기록을 대시보드(Workers > Observability)에서 본다
+[observability]
+enabled = true
+head_sampling_rate = 1
