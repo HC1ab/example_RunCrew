@@ -1,0 +1,50 @@
+# Dependabot 버전 업데이트 정책
+# - 스케줄: 매주 월요일 09:00 (Asia/Seoul) — 주간 리뷰 전에 PR이 모이도록
+# - 그룹: 같이 움직이는 패키지는 PR 하나로 (리뷰·CI 횟수 감소)
+# - 자동 머지 조건은 .github/workflows/dependabot-auto-merge.yml
+# 보안 업데이트(취약점 수정 PR)는 저장소 설정의 Dependabot security updates로 따로 열린다.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    open-pull-requests-limit: 5
+    labels: ["dependencies", "area: infra"]
+    commit-message:
+      prefix: "chore(deps)"
+      prefix-development: "chore(deps-dev)"
+    groups:
+      # ESLint 본체와 설정 패키지는 버전을 맞춰 올려야 함께 동작한다
+      eslint:
+        patterns: ["eslint", "@eslint/*", "globals"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    labels: ["dependencies", "area: infra"]
+    commit-message:
+      prefix: "ci(deps)"
+    groups:
+      actions:
+        patterns: ["*"]
+        update-types: ["minor", "patch"]
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+      timezone: Asia/Seoul
+    labels: ["dependencies", "area: infra"]
+    commit-message:
+      prefix: "chore(docker)"
