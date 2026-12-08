@@ -372,8 +372,8 @@
   },
   {
     "date": "2026-12-08",
-    "deploymentsPerWeek": 1.87,
-    "leadTimeHours": 0.11,
+    "deploymentsPerWeek": 2.1,
+    "leadTimeHours": 0.09,
     "changeFailureRate": 0,
     "mttrHours": null
   }
