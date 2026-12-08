@@ -1,0 +1,5 @@
+*
+!scripts/dora-metrics.mjs
+!scripts/dora/
+!package.json
+!LICENSE

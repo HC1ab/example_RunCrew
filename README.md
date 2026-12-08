@@ -109,6 +109,20 @@ import { computeReport, levels } from "@hc1ab/runcrew-dora-metrics";
 import { createClient, collectDeployments } from "@hc1ab/runcrew-dora-metrics/github";
 ```
 
+### Docker 이미지
+
+같은 CLI를 컨테이너로도 배포합니다: **`ghcr.io/hc1ab/runcrew-dora-metrics`** ([`docker.yml`](.github/workflows/docker.yml) — 빌드 후 실제 실행 스모크 테스트를 통과해야 push).
+
+```bash
+docker run --rm -e REPO=owner/repo -e GITHUB_TOKEN=<token> -v "$PWD/out:/out" ghcr.io/hc1ab/runcrew-dora-metrics:latest
+# → out/dora.json, out/dora-history.json
+```
+
+| 태그 | 언제 |
+|---|---|
+| `latest`, `sha-xxxxxxx` | main에 스크립트·Dockerfile 변경이 머지될 때 |
+| `1.0.1`, `1.0` | 버전 태그 `v1.0.1` push 시 |
+
 ## 📂 프로젝트 구조
 
 ```

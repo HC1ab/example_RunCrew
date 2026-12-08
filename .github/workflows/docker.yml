@@ -1,0 +1,103 @@
+name: Docker Image
+
+# DORA 지표 수집 CLI 이미지를 빌드하고, 실제로 실행해 본 뒤 GHCR에 push한다.
+# - PR: 빌드 + 스모크 테스트만 (push 없음)
+# - main push: :latest, :sha-xxxxxxx
+# - 버전 태그 v1.2.3: :1.2.3, :1.2
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/docker.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "Dockerfile"
+      - ".dockerignore"
+      - "scripts/**"
+      - "package.json"
+      - ".github/workflows/docker.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+  deployments: read
+  issues: read
+
+env:
+  IMAGE: ghcr.io/hc1ab/runcrew-dora-metrics
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: docker/setup-buildx-action@v4
+
+      - id: meta
+        uses: docker/metadata-action@v6
+        with:
+          images: ${{ env.IMAGE }}
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha
+            type=raw,value=latest,enable={{is_default_branch}}
+
+      # 먼저 로컬로 빌드해 실제로 실행되는지 확인한 뒤에만 push한다
+      - name: Build for smoke test
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          load: true
+          tags: dora-metrics:test
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Smoke test (collect this repository's metrics)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p out
+          docker run --rm --user "$(id -u):$(id -g)" \
+            -e REPO="${{ github.repository }}" -e GITHUB_TOKEN \
+            -v "$PWD/out:/out" dora-metrics:test
+          test -s out/dora.json
+          echo "## 🐳 이미지 스모크 테스트 통과" >> "$GITHUB_STEP_SUMMARY"
+          jq -r '.metrics | "- 배포 \(.deploymentFrequency.total)회, Lead Time \(.leadTime.medianHours)시간"' out/dora.json >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Log in to GHCR
+        if: github.event_name != 'pull_request'
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push
+        if: github.event_name != 'pull_request'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          cache-from: type=gha
+
+      - name: Summary
+        if: github.event_name != 'pull_request'
+        run: |
+          {
+            echo "## 📦 push한 태그"
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+            echo "docker pull ${{ env.IMAGE }}:latest"
+          } >> "$GITHUB_STEP_SUMMARY"
