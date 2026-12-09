@@ -160,6 +160,27 @@ docker run --rm -e REPO=owner/repo -e GITHUB_TOKEN=<token> -v "$PWD/out:/out" gh
 - 로그: Workers Logs(Observability) 활성화. 원본 오류·지표 지연은 `console.error/warn`으로 남김
 - 필요한 Secret: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` (없으면 프리뷰·Worker 배포 단계를 건너뜀)
 
+## 🚩 Feature Flags · A/B 실험 · Canary
+
+플래그와 실험은 DORA API([`worker/src/flags.mjs`](worker/src/flags.mjs))가 평가하고, 대시보드는 `GET /api/flags?user=<id>` 결과대로 화면을 바꿉니다.
+
+**평가 순서**: 환경 변수 `FLAG_<이름>=on|off` (전체 강제, [`wrangler.toml`](worker/wrangler.toml) `[vars]`) → 대상 사용자 목록 → 비율 롤아웃(사용자 ID 해시) → 기본값
+
+| 플래그 | 대상 | 제어 방식 | 현재 설정 |
+|---|---|---|---|
+| `history_api` | API `GET /api/history` | 환경 변수 | `on` |
+| `dashboard_level_guide` | 대시보드 DORA 레벨 기준표 (베타) | 대상 사용자(`beta-tester`, `hc1ab`) + 20% 롤아웃 | 규칙대로 |
+| `maintenance_banner` | 대시보드 점검 배너 | 환경 변수 (운영 토글) | `off` |
+| `chaos_health_failure` | `/health`가 500 반환 | 환경 변수 (Canary 롤백 검증 전용) | `off` |
+
+**A/B 실험 `kpi_layout`**: A는 기존 KPI 카드, B는 레벨 배지를 값 위에 크게 표시합니다. 가설은 "B에서 KPI 카드 클릭이 늘어난다"입니다.
+- 할당: `hash("kpi_layout:" + 사용자 ID) % 2`라서 같은 사용자는 기기·세션이 달라도 같은 variant를 받고, 저장소가 필요 없습니다. 플래그 롤아웃과는 salt가 달라 서로 독립적입니다
+- 사용자 ID: 브라우저별 익명 ID(`localStorage`). `?user=beta-tester`처럼 지정해 대상 사용자 동작을 볼 수 있습니다
+- 이벤트: `exposure`(카드 표시), `kpi_click`(카드 클릭) → `POST /api/events`. 서버가 variant를 다시 계산해 기록하고, 클라이언트 값과 다르면 `clientVariantMismatch`로 남깁니다. 기록은 Workers Logs에 JSON으로 쌓입니다
+- 실험 로그: [`experiments/kpi-layout/`](experiments/kpi-layout/) ([`simulate.mjs`](scripts/experiment/simulate.mjs)로 가상 사용자가 운영 API를 호출한 결과)
+
+**Canary** ([`canary.yml`](.github/workflows/canary.yml), 수동 실행): Workers 점진 배포로 1% → 10% → 50% → 100%. 단계마다 버전 오버라이드 헤더로 새 버전을 직접 검사하고, 전체 트래픽의 5xx도 확인합니다. 하나라도 실패하면 이전 버전 100%로 자동 롤백합니다. `inject_failure`를 켜면 새 버전에 `chaos_health_failure`가 켜져 롤백 경로를 검증할 수 있습니다.
+
 ## 📂 프로젝트 구조
 
 ```
