@@ -1,9 +1,12 @@
 // A/B 실험 분석용 통계 함수 (TDD로 작성: test/stats.test.mjs)
 
+// 계수 [c0, c1, ..., cn]의 다항식 c0·xⁿ + … + cn 값을 Horner 방식으로 계산
+const horner = (coeffs, x) => coeffs.reduce((acc, c) => acc * x + c, 0);
+
 // 표준정규분포 누적분포함수. Abramowitz–Stegun 7.1.26 근사 (오차 < 1.5e-7)
 export function normalCdf(x) {
   const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
-  const poly = t * (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+  const poly = t * horner([1.061405429, -1.453152027, 1.421413741, -0.284496736, 0.254829592], t);
   const erf = 1 - poly * Math.exp(-(x * x) / 2);
   return x >= 0 ? (1 + erf) / 2 : (1 - erf) / 2;
 }
@@ -19,10 +22,10 @@ export function normalQuantile(p) {
 
   if (p < low) {
     const q = Math.sqrt(-2 * Math.log(p));
-    return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1);
+    return horner(c, q) / horner([...d, 1], q);
   }
   if (p > 1 - low) return -normalQuantile(1 - p);
   const q = p - 0.5;
   const r = q * q;
-  return ((((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q) / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1);
+  return (horner(a, r) * q) / horner([...b, 1], r);
 }
