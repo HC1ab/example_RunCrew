@@ -1,0 +1,82 @@
+name: Deploy Worker
+
+# 서버리스 DORA API(worker/)를 Cloudflare Workers에 배포한다.
+# 테스트 → wrangler deploy(VERSION=커밋 SHA) → 배포 직후 헬스체크(새 버전이 응답하는지까지 확인)
+# 배포 URL은 cloudflare-workers 환경에 기록되고, Uptime 워크플로우가 이 URL을 읽어 감시한다.
+on:
+  push:
+    branches: [main]
+    paths: ["worker/**", "test/worker.test.mjs", ".github/workflows/deploy-worker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare-workers
+      url: ${{ steps.deploy.outputs.deployment-url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test test/worker.test.mjs
+
+      - name: Check secrets
+        id: secrets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::warning::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID secret이 없어 배포를 건너뜁니다."
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Deploy
+        id: deploy
+        if: steps.secrets.outputs.ok == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: worker
+          command: deploy --var VERSION:${{ github.sha }} --message "${{ github.sha }}"
+
+      # 배포 직후 엣지 전파 시간을 고려해 최대 10회(약 1분 40초) 재시도한다.
+      # 새 커밋의 VERSION이 응답해야 성공 → 예전 버전이 계속 응답하면 배포 실패로 본다.
+      - name: Health check
+        if: steps.secrets.outputs.ok == 'true'
+        env:
+          URL: ${{ steps.deploy.outputs.deployment-url }}
+          SHA: ${{ github.sha }}
+        run: |
+          for i in $(seq 1 10); do
+            body=$(curl -fsS -m 10 "$URL/health" || true)
+            if echo "$body" | grep -q "\"version\": \"$SHA\""; then
+              echo "healthy: $body"
+              ready=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' "$URL/ready")
+              {
+                echo "### 🚀 Worker 배포 완료"
+                echo "- URL: $URL"
+                echo "- \`/health\`: 200, version \`${SHA:0:7}\`"
+                echo "- \`/ready\`: $ready"
+              } >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "attempt $i: not ready yet ($body)"
+            sleep 10
+          done
+          echo "::error::배포 후 /health가 새 버전($SHA)으로 응답하지 않습니다. 'wrangler rollback'으로 이전 버전을 복구하세요."
+          exit 1

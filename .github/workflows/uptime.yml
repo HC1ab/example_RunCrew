@@ -1,0 +1,97 @@
+name: Uptime
+
+# 운영 중인 두 플랫폼을 바깥에서 30분마다 확인한다.
+# - GitHub Pages 대시보드: 200
+# - Cloudflare Workers API: /health 200, /ready 200 (지표가 48시간 안에 갱신됨)
+# 실패하면 `incident` 이슈를 열고, 회복되면 댓글을 남기고 닫는다.
+# incident 이슈는 DORA의 MTTR·Change Failure Rate 계산에 그대로 쓰인다 (ADR-0002).
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+  issues: write
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+env:
+  ISSUE_TITLE: "🚨 서비스 헬스체크 실패"
+  PAGES_URL: https://hc1ab.github.io/example_RunCrew/
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find Worker URL
+        id: worker
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          # Deploy Worker 워크플로우가 cloudflare-workers 환경에 남긴 최신 배포 URL
+          id=$(gh api "repos/$REPO/deployments?environment=cloudflare-workers&per_page=1" --jq '.[0].id // empty')
+          url=""
+          if [ -n "$id" ]; then
+            url=$(gh api "repos/$REPO/deployments/$id/statuses?per_page=1" --jq '.[0].environment_url // empty')
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          [ -n "$url" ] || echo "::notice::Worker 배포 기록이 없어 Worker 검사는 건너뜁니다."
+
+      - name: Probe endpoints
+        id: probe
+        env:
+          WORKER_URL: ${{ steps.worker.outputs.url }}
+        run: |
+          targets="$PAGES_URL"
+          if [ -n "$WORKER_URL" ]; then targets="$targets $WORKER_URL/health $WORKER_URL/ready"; fi
+
+          failed=""
+          echo "| 대상 | 상태 | 응답 시간 |" > report.md
+          echo "|---|---|---|" >> report.md
+          for t in $targets; do
+            # 일시적인 네트워크 오류로 장애를 열지 않도록 3번까지 재시도한다
+            for i in 1 2 3; do
+              read -r code time < <(curl -sS -m 10 -o /dev/null -w '%{http_code} %{time_total}' "$t" || echo "000 0")
+              [ "$code" = "200" ] && break
+              sleep 5
+            done
+            if [ "$code" = "200" ]; then mark="✅ $code"; else mark="❌ $code"; failed="$failed $t"; fi
+            echo "| $t | $mark | ${time}s |" >> report.md
+          done
+
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "failed=${failed# }" >> "$GITHUB_OUTPUT"
+
+      - name: Open or close incident
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          FAILED: ${{ steps.probe.outputs.failed }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          notify() {
+            [ -n "$DISCORD_WEBHOOK_URL" ] || return 0
+            jq -n --arg content "$1" '{content: $content}' | curl -fsS -H "Content-Type: application/json" -d @- "$DISCORD_WEBHOOK_URL" > /dev/null || true
+          }
+          existing=$(gh issue list -R "$REPO" --label incident --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number // empty')
+
+          if [ -n "$FAILED" ]; then
+            printf '헬스체크에 실패한 대상이 있습니다.\n\n%s\n\n- 실패: `%s`\n- [Uptime 실행](%s)\n\n복구되면 이 이슈는 자동으로 닫힙니다.\n' "$(cat report.md)" "$FAILED" "$RUN_URL" > body.md
+            if [ -n "$existing" ]; then
+              gh issue comment "$existing" -R "$REPO" --body-file body.md
+            else
+              gh issue create -R "$REPO" --title "$ISSUE_TITLE" --label incident --label "priority: high" --body-file body.md
+              notify "🚨 RunCrew 헬스체크 실패: $FAILED $RUN_URL"
+            fi
+            exit 1
+          elif [ -n "$existing" ]; then
+            gh issue comment "$existing" -R "$REPO" --body "✅ 모든 대상이 다시 200으로 응답합니다. 장애를 닫습니다. ([실행]($RUN_URL))"
+            gh issue close "$existing" -R "$REPO" --reason completed
+            notify "✅ RunCrew 헬스체크 회복 (#$existing) $RUN_URL"
+          fi
