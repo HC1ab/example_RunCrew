@@ -1,0 +1,1832 @@
+{
+  "experiment": "kpi_layout",
+  "apiBase": "(운영 DORA API)",
+  "ranAt": "2026-12-09T23:13:02.395Z",
+  "seed": 20261210,
+  "simulatedClickRate": {
+    "A": 0.3,
+    "B": 0.4
+  },
+  "checks": {
+    "assignmentConsistent": true,
+    "serverMatchesClient": true,
+    "allClicksAccepted": true,
+    "levelGuideRollout": "35/200"
+  },
+  "summary": {
+    "A": {
+      "users": 100,
+      "exposures": 100,
+      "clicks": 36,
+      "ctr": 0.36
+    },
+    "B": {
+      "users": 100,
+      "exposures": 100,
+      "clicks": 39,
+      "ctr": 0.39
+    }
+  },
+  "events": [
+    {
+      "user": "sim-0000",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0001",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0002",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0003",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0004",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0005",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0006",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0007",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0008",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0009",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0010",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0011",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0012",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0013",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0014",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0015",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0016",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0017",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0018",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0019",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0020",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0021",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0022",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0023",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0024",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0025",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0026",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0027",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0028",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0029",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0030",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0031",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0032",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0033",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0034",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0035",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0036",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0037",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0038",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0039",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0040",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0041",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0042",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0043",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0044",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0045",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0046",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0047",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0048",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0049",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0050",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0051",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0052",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0053",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0054",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0055",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0056",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0057",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0058",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0059",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0060",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0061",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0062",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0063",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0064",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0065",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0066",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0067",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0068",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0069",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0070",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0071",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0072",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0073",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0074",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0075",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0076",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0077",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0078",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0079",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0080",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0081",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0082",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0083",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0084",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0085",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0086",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0087",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0088",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0089",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0090",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0091",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0092",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0093",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0094",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0095",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0096",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0097",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0098",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0099",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0100",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0101",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0102",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0103",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0104",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0105",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0106",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0107",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0108",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0109",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0110",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0111",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0112",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0113",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0114",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0115",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0116",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0117",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0118",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0119",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0120",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0121",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0122",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0123",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0124",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0125",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0126",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0127",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0128",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0129",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0130",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0131",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0132",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0133",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0134",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0135",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0136",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0137",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0138",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0139",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0140",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0141",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0142",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0143",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0144",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0145",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0146",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0147",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0148",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0149",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0150",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0151",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0152",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0153",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0154",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0155",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0156",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0157",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0158",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0159",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0160",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0161",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0162",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0163",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0164",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0165",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0166",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0167",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0168",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0169",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0170",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0171",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0172",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0173",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0174",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0175",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0176",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0177",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0178",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0179",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0180",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0181",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0182",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0183",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0184",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0185",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0186",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0187",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0188",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0189",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0190",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0191",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0192",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0193",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0194",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0195",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    },
+    {
+      "user": "sim-0196",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0197",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": true,
+      "clickAccepted": true,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0198",
+      "variant": "A",
+      "consistent": true,
+      "serverVariant": "A",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": false
+    },
+    {
+      "user": "sim-0199",
+      "variant": "B",
+      "consistent": true,
+      "serverVariant": "B",
+      "clicked": false,
+      "clickAccepted": null,
+      "levelGuide": true
+    }
+  ]
+}

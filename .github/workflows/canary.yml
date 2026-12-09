@@ -90,7 +90,7 @@ jobs:
           BAKE: ${{ inputs.bake_seconds }}
           INJECT: ${{ inputs.inject_failure }}
         run: |
-          summary() { echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          summary() { echo "$1" | tee -a "$GITHUB_STEP_SUMMARY"; }
           summary "### 🐤 Canary 배포 (inject_failure=$INJECT)"
           summary "- 이전 버전: \`$STABLE\`"
           summary "- 새 버전: \`$NEW\`"
