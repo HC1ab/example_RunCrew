@@ -1,0 +1,154 @@
+name: Canary Deploy
+
+# Cloudflare Workers 점진 배포(Gradual Deployments)로 새 버전을 1% → 10% → 50% → 100% 순서로 올린다.
+# 단계마다 헬스체크를 하고, 하나라도 실패하면 이전 버전 100%로 자동 롤백한 뒤 실패로 끝난다.
+#
+# 단계별 헬스체크
+#   1) 카나리 직접 검사: 버전 오버라이드 헤더로 새 버전에만 /health를 10번 요청 → 모두 200이고 응답한 버전 ID가 새 버전이어야 함
+#      (1%처럼 트래픽이 적은 단계에서도 새 버전을 확실히 검사하기 위해)
+#   2) 전체 트래픽 검사: 헤더 없이 /health 20번 + /ready 1번 → 5xx가 하나도 없어야 함 (새 버전 응답 비율도 기록)
+#
+# inject_failure=true면 새 버전에 chaos_health_failure 플래그를 켜서 /health가 500을 내게 한다 → 자동 롤백 검증용
+on:
+  workflow_dispatch:
+    inputs:
+      inject_failure:
+        description: 새 버전에 chaos_health_failure를 켜서 자동 롤백을 검증
+        type: boolean
+        default: false
+      bake_seconds:
+        description: 단계마다 트래픽을 흘려 보낸 뒤 검사까지 기다리는 시간(초)
+        type: number
+        default: 20
+
+permissions:
+  contents: read
+
+# 일반 배포(Deploy Worker)와 겹치지 않게 같은 그룹을 쓴다
+concurrency:
+  group: deploy-worker
+  cancel-in-progress: false
+
+env:
+  WORKER: runcrew-dora-api
+  CF_API: https://api.cloudflare.com/client/v4
+  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+jobs:
+  canary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Test
+        run: node --test test/worker.test.mjs test/flags.test.mjs
+
+      - name: Install wrangler
+        run: npm install -g wrangler@4
+
+      - name: Find stable version and URL
+        id: stable
+        run: |
+          auth=(-H "Authorization: Bearer $CLOUDFLARE_API_TOKEN")
+          versions=$(curl -fsS "${auth[@]}" "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/scripts/$WORKER/deployments" | jq -c '.result.deployments[0].versions')
+          if [ "$(echo "$versions" | jq length)" != "1" ]; then
+            echo "::error::이미 점진 배포가 진행 중입니다: $versions"
+            exit 1
+          fi
+          stable=$(echo "$versions" | jq -r '.[0].version_id')
+          sub=$(curl -fsS "${auth[@]}" "$CF_API/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | jq -r '.result.subdomain')
+          echo "version=$stable" >> "$GITHUB_OUTPUT"
+          echo "url=https://$WORKER.$sub.workers.dev" >> "$GITHUB_OUTPUT"
+          echo "stable version: $stable"
+
+      - name: Upload new version (not deployed yet)
+        id: upload
+        working-directory: worker
+        env:
+          INJECT: ${{ inputs.inject_failure }}
+          SHA: ${{ github.sha }}
+        run: |
+          export WRANGLER_OUTPUT_FILE_PATH="$RUNNER_TEMP/wrangler.ndjson"
+          vars=(--var "VERSION:$SHA")
+          [ "$INJECT" = "true" ] && vars+=(--var "FLAG_CHAOS_HEALTH_FAILURE:on")
+          wrangler versions upload "${vars[@]}" --message "canary ${SHA:0:7} inject_failure=$INJECT"
+          new=$(jq -r 'select(.type == "version-upload") | .version_id' "$WRANGLER_OUTPUT_FILE_PATH" | tail -1)
+          [ -n "$new" ] && [ "$new" != "null" ] || { echo "::error::새 버전 ID를 찾지 못했습니다"; exit 1; }
+          echo "version=$new" >> "$GITHUB_OUTPUT"
+          echo "new version: $new"
+
+      - name: Roll out 1% → 10% → 50% → 100%
+        working-directory: worker
+        env:
+          STABLE: ${{ steps.stable.outputs.version }}
+          NEW: ${{ steps.upload.outputs.version }}
+          URL: ${{ steps.stable.outputs.url }}
+          BAKE: ${{ inputs.bake_seconds }}
+          INJECT: ${{ inputs.inject_failure }}
+        run: |
+          summary() { echo "$1" >> "$GITHUB_STEP_SUMMARY"; }
+          summary "### 🐤 Canary 배포 (inject_failure=$INJECT)"
+          summary "- 이전 버전: \`$STABLE\`"
+          summary "- 새 버전: \`$NEW\`"
+          summary ""
+          summary "| 단계 | 카나리 직접 검사 | 전체 트래픽 5xx | 전체 중 새 버전 응답 | 결과 |"
+          summary "|---|---|---|---|---|"
+
+          check() {
+            local pct=$1 canary_ok=0 errors=0 new_hits=0 code vid
+            for i in $(seq 1 10); do
+              rm -f body.json
+              code=$(curl -sS -m 10 -o body.json -w '%{http_code}' -H "Cloudflare-Workers-Version-Overrides: $WORKER=\"$NEW\"" "$URL/health" || echo 000)
+              vid=$(jq -r '.versionId // empty' body.json 2>/dev/null || true)
+              [ "$code" = "200" ] && [ "$vid" = "$NEW" ] && canary_ok=$((canary_ok + 1))
+            done
+            for i in $(seq 1 20); do
+              rm -f body.json
+              code=$(curl -sS -m 10 -o body.json -w '%{http_code}' "$URL/health" || echo 000)
+              vid=$(jq -r '.versionId // empty' body.json 2>/dev/null || true)
+              [ "${code:0:1}" = "2" ] || errors=$((errors + 1))
+              [ "$vid" = "$NEW" ] && new_hits=$((new_hits + 1))
+            done
+            code=$(curl -sS -m 10 -o /dev/null -w '%{http_code}' "$URL/ready" || echo 000)
+            [ "$code" = "200" ] || errors=$((errors + 1))
+
+            local result="✅ 통과"
+            if [ "$canary_ok" -lt 10 ] || [ "$errors" -gt 0 ]; then result="❌ 실패"; fi
+            summary "| ${pct}% | ${canary_ok}/10 | ${errors}/21 | ${new_hits}/20 | $result |"
+            [ "$result" = "✅ 통과" ]
+          }
+
+          rollback() {
+            echo "::error::${1}% 단계 헬스체크 실패 → 이전 버전으로 자동 롤백합니다"
+            wrangler versions deploy "$STABLE@100%" -y --message "auto rollback from canary $NEW"
+            for i in $(seq 1 10); do
+              vid=$(curl -sS -m 10 "$URL/health" | jq -r '.versionId // empty' || true)
+              if [ "$vid" = "$STABLE" ]; then
+                summary ""
+                summary "**↩️ 자동 롤백 완료**: ${1}% 단계에서 실패, \`/health\`가 이전 버전(\`$STABLE\`)으로 응답합니다."
+                exit 1
+              fi
+              sleep 5
+            done
+            summary ""
+            summary "**🚨 롤백 후에도 이전 버전 응답을 확인하지 못했습니다. 수동 확인이 필요합니다.**"
+            exit 1
+          }
+
+          for pct in 1 10 50 100; do
+            if [ "$pct" = 100 ]; then
+              wrangler versions deploy "$NEW@100%" -y --message "canary ${pct}%"
+            else
+              wrangler versions deploy "$NEW@${pct}%" "$STABLE@$((100 - pct))%" -y --message "canary ${pct}%"
+            fi
+            echo "${pct}% 배포, ${BAKE}초 대기"
+            sleep "$BAKE"
+            check "$pct" || rollback "$pct"
+          done
+
+          summary ""
+          summary "**✅ 100% 승격 완료**"

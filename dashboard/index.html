@@ -69,6 +69,13 @@
     a { color: var(--accent); }
     .empty { color: var(--muted); padding: 16px 0; }
     .error { color: var(--failure); }
+    /* Feature Flag·실험 UI */
+    .banner { background: var(--accent); color: #fff; border-radius: 10px; padding: 10px 16px; margin-bottom: 16px; font-weight: 600; }
+    a.kpi-link { display: block; color: inherit; text-decoration: none; }
+    a.kpi-link:hover .card, a.kpi-link:focus-visible .card { border-color: var(--accent); }
+    .kpi-variant-B .badge { font-size: 14px; padding: 3px 12px; margin-bottom: 4px; }
+    .guide td:first-child { white-space: nowrap; }
+    footer.meta { margin-top: 16px; }
   </style>
 </head>
 <body>
@@ -81,7 +88,25 @@
     <div class="meta"><a href="https://github.com/HC1ab/example_RunCrew">GitHub 저장소</a></div>
   </header>
 
+  <div class="banner" id="maintenance" role="status" hidden>🔧 지표 수집 점검 중입니다. 일부 값이 늦게 갱신될 수 있습니다.</div>
+
   <section class="kpis" id="kpis"></section>
+
+  <section class="card guide" id="levelGuide" style="margin-bottom:16px" hidden>
+    <h2>DORA 레벨 기준 <span class="badge">베타</span></h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>레벨</th><th>배포 빈도</th><th>Lead Time</th><th>변경 실패율</th><th>MTTR</th></tr></thead>
+        <tbody>
+          <!-- scripts/dora/metrics.mjs의 levels 기준과 같게 유지 -->
+          <tr><td><span class="badge Elite">Elite</span></td><td>주 7회 이상</td><td>1일 미만</td><td>5% 이하</td><td>1시간 미만</td></tr>
+          <tr><td><span class="badge High">High</span></td><td>주 1회 이상</td><td>1주 미만</td><td>10% 이하</td><td>1일 미만</td></tr>
+          <tr><td><span class="badge Medium">Medium</span></td><td>월 1회 이상</td><td>1개월 미만</td><td>15% 이하</td><td>1주 미만</td></tr>
+          <tr><td><span class="badge Low">Low</span></td><td>월 1회 미만</td><td>1개월 이상</td><td>15% 초과</td><td>1주 이상</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 
   <section class="charts">
     <div class="card">
@@ -103,6 +128,8 @@
     <h2>Incident</h2>
     <div class="table-wrap" id="incidents"></div>
   </section>
+
+  <footer class="meta" id="experimentInfo"></footer>
 </main>
 
 <script>
@@ -127,7 +154,7 @@
     throw new Error("dora.json을 불러오지 못했습니다.");
   }
 
-  function renderKpis(m) {
+  function renderKpis(m, variant) {
     const cfr = m.changeFailureRate;
     const cards = [
       {
@@ -155,12 +182,68 @@
         level: m.mttr.level,
       },
     ];
-    document.getElementById("kpis").innerHTML = cards.map((c) => `
-      <div class="card">
-        <div class="kpi-label">${c.label}</div>
-        <div class="kpi-value">${c.value}</div>
-        <div class="kpi-sub">${badge(c.level)} ${c.sub}</div>
-      </div>`).join("");
+    // 실험 kpi_layout — A: 기존 배치(값 아래 작은 배지), B: 레벨 배지를 값 위에 크게
+    const el = document.getElementById("kpis");
+    el.className = `kpis kpi-variant-${variant}`;
+    el.innerHTML = cards.map((c) => `
+      <a class="kpi-link" href="${KPI_DOC}" data-kpi="${c.label}">
+        <div class="card">
+          <div class="kpi-label">${c.label}</div>
+          ${variant === "B" ? `<div>${badge(c.level)}</div>` : ""}
+          <div class="kpi-value">${c.value}</div>
+          <div class="kpi-sub">${variant === "B" ? "" : badge(c.level)} ${c.sub}</div>
+        </div>
+      </a>`).join("");
+  }
+
+  // ── Feature Flag · A/B 실험 ─────────────────────────────────────────
+  // config.json(빌드 시 생성)의 apiBase로 DORA API에서 사용자별 플래그와 variant를 받는다.
+  // API를 못 쓰면 모든 플래그 꺼짐, variant A, 이벤트 전송 없음으로 동작한다.
+  const KPI_DOC = "https://github.com/HC1ab/example_RunCrew#-dora-metrics";
+  const DEFAULT_FLAGS = { user: null, flags: {}, experiments: {} };
+
+  function userId() {
+    // ?user=beta-tester 처럼 대상 사용자를 지정해 볼 수 있다. 없으면 브라우저별 익명 ID를 만든다
+    const fromQuery = new URLSearchParams(location.search).get("user");
+    if (fromQuery && /^[\w-]{1,64}$/.test(fromQuery)) return fromQuery;
+    let id = localStorage.getItem("runcrew_uid");
+    if (!id) {
+      id = `anon-${crypto.randomUUID()}`;
+      localStorage.setItem("runcrew_uid", id);
+    }
+    return id;
+  }
+
+  async function loadFlags() {
+    try {
+      const config = await (await fetch("config.json", { cache: "no-store" })).json();
+      if (!config.apiBase) return DEFAULT_FLAGS;
+      const res = await fetch(`${config.apiBase}/api/flags?user=${encodeURIComponent(userId())}`);
+      if (!res.ok) return DEFAULT_FLAGS;
+      return { ...(await res.json()), apiBase: config.apiBase };
+    } catch (_) {
+      return DEFAULT_FLAGS;
+    }
+  }
+
+  function track(ctx, event, extra = {}) {
+    const variant = ctx.experiments.kpi_layout;
+    if (!ctx.apiBase || !variant) return;
+    // text/plain 본문이라 CORS 사전 요청 없이 보낸다. keepalive로 페이지를 떠나는 클릭도 전송된다
+    fetch(`${ctx.apiBase}/api/events`, {
+      method: "POST",
+      keepalive: true,
+      body: JSON.stringify({ user: ctx.user, experiment: "kpi_layout", event, variant, ...extra }),
+    }).catch(() => {});
+  }
+
+  function applyFlags(ctx) {
+    document.getElementById("maintenance").hidden = !ctx.flags.maintenance_banner;
+    document.getElementById("levelGuide").hidden = !ctx.flags.dashboard_level_guide;
+    const on = Object.entries(ctx.flags).filter(([, v]) => v).map(([k]) => k);
+    document.getElementById("experimentInfo").textContent = ctx.user
+      ? `사용자 ${ctx.user} · 실험 kpi_layout=${ctx.experiments.kpi_layout} · 켜진 플래그: ${on.join(", ") || "없음"}`
+      : "";
   }
 
   function renderCharts(data) {
@@ -229,11 +312,17 @@
       </table>` : `<div class="empty">기간 내 incident가 없습니다.</div>`;
   }
 
-  loadMetrics()
-    .then((data) => {
+  Promise.all([loadMetrics(), loadFlags()])
+    .then(([data, ctx]) => {
       document.getElementById("subtitle").textContent =
         `최근 ${data.windowDays}일 기준 · 마지막 갱신 ${fmtDate(data.generatedAt)}`;
-      renderKpis(data.metrics);
+      applyFlags(ctx);
+      renderKpis(data.metrics, ctx.experiments.kpi_layout ?? "A");
+      track(ctx, "exposure");
+      document.getElementById("kpis").addEventListener("click", (e) => {
+        const card = e.target.closest("[data-kpi]");
+        if (card) track(ctx, "kpi_click");
+      });
       renderCharts(data);
       renderTables(data);
     })
