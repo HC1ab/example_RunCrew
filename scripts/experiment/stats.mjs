@@ -29,3 +29,7 @@ export function normalQuantile(p) {
   const r = q * q;
   return (horner(a, r) * q) / horner([...b, 1], r);
 }
+
+export function wilsonInterval() {
+  throw new Error("not implemented");
+}
