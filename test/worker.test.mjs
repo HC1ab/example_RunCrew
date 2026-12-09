@@ -16,9 +16,9 @@ const get = (path, opts = {}) =>
 
 describe("worker", () => {
   it("/health는 배포 버전과 함께 200을 돌려준다", async () => {
-    const res = await get("/health", { env: { VERSION: "abc123" } });
+    const res = await get("/health", { env: { VERSION: "abc123", CF_VERSION_METADATA: { id: "v-1" } } });
     assert.equal(res.status, 200);
-    assert.deepEqual(await res.json(), { status: "ok", version: "abc123", time: "2026-12-08T12:00:00.000Z" });
+    assert.deepEqual(await res.json(), { status: "ok", version: "abc123", versionId: "v-1", time: "2026-12-08T12:00:00.000Z" });
   });
 
   it("/ready는 최근 지표면 200", async () => {

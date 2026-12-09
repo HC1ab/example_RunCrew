@@ -7,3 +7,13 @@ workers_dev = true
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+# 요청을 처리한 버전 ID를 /health에 담기 위한 바인딩 (Canary 검사용)
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+# Feature Flag 환경 변수 토글: on이면 모든 사용자 강제 켜짐, off면 강제 꺼짐, 없으면 flags.mjs 규칙대로
+[vars]
+FLAG_HISTORY_API = "on"
+FLAG_MAINTENANCE_BANNER = "off"
+FLAG_CHAOS_HEALTH_FAILURE = "off"

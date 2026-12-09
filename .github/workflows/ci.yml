@@ -82,6 +82,9 @@ jobs:
   build:
     name: Build
     needs: [changes, test]
+    permissions:
+      contents: read
+      deployments: read
     # 코드가 안 바뀌어 Test가 skipped여도, 대시보드가 바뀌었으면 빌드한다
     if: >-
       always() && !failure() && !cancelled() &&
@@ -114,6 +117,18 @@ jobs:
             "builtAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           }
           EOF
+
+      # 대시보드가 Feature Flag를 받아 올 DORA API 주소. 코드에 박지 않고 최신 Worker 배포 기록에서 읽는다
+      - name: Write dashboard config
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh api "repos/$REPO/deployments?environment=cloudflare-workers&per_page=1" --jq '.[0].id // empty')
+          api=""
+          [ -n "$id" ] && api=$(gh api "repos/$REPO/deployments/$id/statuses?per_page=1" --jq '.[0].environment_url // empty')
+          jq -n --arg apiBase "$api" '{apiBase: $apiBase}' > _site/config.json
+          cat _site/config.json
 
       - name: Upload site artifact
         uses: actions/upload-artifact@v7
