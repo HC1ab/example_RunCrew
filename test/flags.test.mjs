@@ -89,6 +89,20 @@ describe("worker 플래그 엔드포인트", () => {
     assert.equal((await call("/api/events")).status, 405);
   });
 
+  it("CORS 사전 요청(OPTIONS)에 204와 허용 헤더로 답한다", async () => {
+    const res = await call("/api/events", { method: "OPTIONS" });
+    assert.equal(res.status, 204);
+    assert.match(res.headers.get("access-control-allow-methods"), /POST/);
+  });
+
+  it("/api/history 원본을 못 읽으면 503", async () => {
+    const res = await handle(new Request("https://api.example/api/history"), {
+      env: { FLAG_HISTORY_API: "on" },
+      fetchImpl: async () => new Response("", { status: 500 }),
+    });
+    assert.equal(res.status, 503);
+  });
+
   it("chaos_health_failure가 켜지면 /health가 500", async () => {
     assert.equal((await call("/health", { env: { FLAG_CHAOS_HEALTH_FAILURE: "on" } })).status, 500);
   });
