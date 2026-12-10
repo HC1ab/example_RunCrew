@@ -102,3 +102,36 @@ describe("5. 표본 비율 불일치 검사 srmCheck", () => {
     assert.equal(stats.srmCheck([905, 95], [0.9, 0.1]).mismatch, false);
   });
 });
+
+describe("6. 실험 분석 analyzeExperiment", () => {
+  const events = (variant, users, clickers, prefix) =>
+    Array.from({ length: users }, (_, i) => [
+      { user: `${prefix}${i}`, variant, event: "exposure" },
+      ...(i < clickers ? [{ user: `${prefix}${i}`, variant, event: "kpi_click" }] : []),
+    ]).flat();
+
+  it("사용자 기준으로 집계하고 중복 이벤트는 한 번만 센다", () => {
+    const log = [...events("A", 10, 3, "a"), ...events("B", 10, 5, "b"), { user: "a0", variant: "A", event: "kpi_click" }, { user: "a0", variant: "A", event: "exposure" }];
+    const r = stats.analyzeExperiment(log, { conversionEvent: "kpi_click" });
+    assert.deepEqual([r.variants.A.users, r.variants.A.conversions], [10, 3]);
+    assert.deepEqual([r.variants.B.users, r.variants.B.conversions], [10, 5]);
+  });
+
+  it("노출 없이 들어온 전환과 variant 불일치 이벤트는 제외하고 개수를 남긴다", () => {
+    const log = [...events("A", 5, 0, "a"), ...events("B", 5, 0, "b"), { user: "ghost", variant: "B", event: "kpi_click" }, { user: "a1", variant: "A", event: "kpi_click", clientVariantMismatch: true }];
+    const r = stats.analyzeExperiment(log, { conversionEvent: "kpi_click" });
+    assert.equal(r.variants.B.conversions, 0);
+    assert.equal(r.variants.A.conversions, 0);
+    assert.deepEqual(r.excluded, { withoutExposure: 1, variantMismatch: 1 });
+  });
+
+  it("유의한 차이면 B 채택, 아니면 결론 없음과 필요 표본 수, SRM이면 무효", () => {
+    const win = stats.analyzeExperiment([...events("A", 1000, 300, "a"), ...events("B", 1000, 400, "b")], { conversionEvent: "kpi_click" });
+    assert.equal(win.decision, "B 채택");
+    const flat = stats.analyzeExperiment([...events("A", 100, 36, "a"), ...events("B", 100, 39, "b")], { conversionEvent: "kpi_click" });
+    assert.match(flat.decision, /^결론 없음/);
+    assert.ok(flat.requiredPerVariant > 100);
+    const skew = stats.analyzeExperiment([...events("A", 600, 180, "a"), ...events("B", 400, 160, "b")], { conversionEvent: "kpi_click" });
+    assert.match(skew.decision, /^무효/);
+  });
+});

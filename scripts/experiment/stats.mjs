@@ -79,3 +79,7 @@ export function srmCheck(observed, ratio = [0.5, 0.5]) {
   const pValue = 2 * (1 - normalCdf(Math.sqrt(chiSquare)));
   return { chiSquare, pValue, mismatch: pValue < 0.001 };
 }
+
+export function analyzeExperiment() {
+  throw new Error("not implemented");
+}
