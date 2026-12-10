@@ -1,33 +1,33 @@
 {
   "repository": "HC1ab/example_RunCrew",
-  "generatedAt": "2026-12-10T02:16:26.897Z",
+  "generatedAt": "2026-12-10T02:20:41.513Z",
   "windowDays": 30,
   "metrics": {
     "deploymentFrequency": {
-      "total": 13,
-      "perWeek": 3.03,
+      "total": 14,
+      "perWeek": 3.27,
       "level": "High",
       "next": {
         "level": "Elite",
-        "gap": 3.97,
-        "message": "Elite까지 주 3.97회 더 배포"
+        "gap": 3.73,
+        "message": "Elite까지 주 3.73회 더 배포"
       }
     },
     "leadTime": {
-      "medianHours": 0.17,
+      "medianHours": 0.16,
       "level": "Elite",
       "next": null
     },
     "changeFailureRate": {
       "failedDeployments": 3,
       "incidents": 0,
-      "totalDeployments": 16,
-      "rate": 0.1875,
+      "totalDeployments": 17,
+      "rate": 0.1765,
       "level": "Low",
       "next": {
         "level": "Medium",
-        "gap": 3.75,
-        "message": "Medium까지 실패율 3.75%p 감소"
+        "gap": 2.65,
+        "message": "Medium까지 실패율 2.65%p 감소"
       }
     },
     "mttr": {
@@ -76,7 +76,7 @@
     },
     {
       "weekStart": "2026-12-03",
-      "success": 7,
+      "success": 8,
       "failure": 3
     }
   ],
@@ -221,6 +221,15 @@
       "state": "success",
       "commitCount": 4,
       "leadTimeHours": 1.03
+    },
+    {
+      "id": 8429031357,
+      "sha": "c8debfb1671eae942e1e1620727faa369cb14155",
+      "createdAt": "2026-12-10T02:20:00Z",
+      "finishedAt": "2026-12-10T02:20:14Z",
+      "state": "success",
+      "commitCount": 2,
+      "leadTimeHours": 0.04
     }
   ],
   "incidents": []
