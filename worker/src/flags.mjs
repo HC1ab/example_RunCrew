@@ -25,7 +25,7 @@ export const FLAGS = {
 
 export const EXPERIMENTS = {
   kpi_layout: {
-    description: "KPI 카드에서 레벨 배지를 값 위에 크게(B) 보여주면 카드 클릭(상세 보기)이 늘어나는가",
+    description: "B v2: 레벨 배지를 크게 + 다음 등급까지 남은 거리를 보여주면 카드 클릭(상세 보기)이 늘어나는가",
     variants: ["A", "B"],
     events: ["exposure", "kpi_click"],
   },

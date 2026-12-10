@@ -1,0 +1,444 @@
+{
+  "start": "2026-12-10",
+  "days": 14,
+  "usersPerSegment": 30,
+  "totalUsers": 300,
+  "totalEvents": 1043,
+  "final": {
+    "variants": {
+      "A": {
+        "users": 111,
+        "conversions": 61,
+        "rate": 0.5495495495495496,
+        "low": 0.4568803105040716,
+        "high": 0.6389039133499758
+      },
+      "B": {
+        "users": 112,
+        "conversions": 72,
+        "rate": 0.6428571428571429,
+        "low": 0.5507355015302554,
+        "high": 0.7255041135787045
+      }
+    },
+    "test": {
+      "diff": 0.0933075933075933,
+      "z": 1.4200147150216016,
+      "pValue": 0.15560349779326144,
+      "significant": false
+    },
+    "srm": {
+      "chiSquare": 0.004484304932735426,
+      "pValue": 0.9466094648394296,
+      "mismatch": false
+    },
+    "excluded": {
+      "withoutExposure": 0,
+      "variantMismatch": 0
+    },
+    "requiredPerVariant": 376,
+    "decision": "결론 없음 (variant당 376명 필요, 현재 111명)"
+  },
+  "visitLevel": {
+    "A": {
+      "exposures": 389,
+      "clicks": 153,
+      "ctr": 0.393
+    },
+    "B": {
+      "exposures": 367,
+      "clicks": 134,
+      "ctr": 0.365
+    }
+  },
+  "weeks": {
+    "week1": {
+      "A": {
+        "exposures": 186,
+        "clicks": 72,
+        "ctr": 0.387
+      },
+      "B": {
+        "exposures": 193,
+        "clicks": 69,
+        "ctr": 0.358
+      }
+    },
+    "week2": {
+      "B": {
+        "exposures": 174,
+        "clicks": 65,
+        "ctr": 0.374
+      },
+      "A": {
+        "exposures": 203,
+        "clicks": 81,
+        "ctr": 0.399
+      }
+    }
+  },
+  "returning": {
+    "A": {
+      "week1Users": 89,
+      "returnedWeek2": 62,
+      "rate": 0.697
+    },
+    "B": {
+      "week1Users": 87,
+      "returnedWeek2": 59,
+      "rate": 0.678
+    }
+  },
+  "cumulative": [
+    {
+      "day": 1,
+      "A": {
+        "users": 32,
+        "rate": 0.53125
+      },
+      "B": {
+        "users": 30,
+        "rate": 0.4666666666666667
+      },
+      "pValue": 0.611
+    },
+    {
+      "day": 2,
+      "A": {
+        "users": 44,
+        "rate": 0.5909090909090909
+      },
+      "B": {
+        "users": 46,
+        "rate": 0.45652173913043476
+      },
+      "pValue": 0.202
+    },
+    {
+      "day": 3,
+      "A": {
+        "users": 57,
+        "rate": 0.5087719298245614
+      },
+      "B": {
+        "users": 57,
+        "rate": 0.45614035087719296
+      },
+      "pValue": 0.574
+    },
+    {
+      "day": 4,
+      "A": {
+        "users": 67,
+        "rate": 0.4925373134328358
+      },
+      "B": {
+        "users": 66,
+        "rate": 0.5151515151515151
+      },
+      "pValue": 0.794
+    },
+    {
+      "day": 5,
+      "A": {
+        "users": 72,
+        "rate": 0.5
+      },
+      "B": {
+        "users": 72,
+        "rate": 0.5416666666666666
+      },
+      "pValue": 0.617
+    },
+    {
+      "day": 6,
+      "A": {
+        "users": 82,
+        "rate": 0.4878048780487805
+      },
+      "B": {
+        "users": 78,
+        "rate": 0.5512820512820513
+      },
+      "pValue": 0.422
+    },
+    {
+      "day": 7,
+      "A": {
+        "users": 89,
+        "rate": 0.47191011235955055
+      },
+      "B": {
+        "users": 87,
+        "rate": 0.5862068965517241
+      },
+      "pValue": 0.129
+    },
+    {
+      "day": 8,
+      "A": {
+        "users": 93,
+        "rate": 0.4838709677419355
+      },
+      "B": {
+        "users": 89,
+        "rate": 0.5955056179775281
+      },
+      "pValue": 0.131
+    },
+    {
+      "day": 9,
+      "A": {
+        "users": 97,
+        "rate": 0.5257731958762887
+      },
+      "B": {
+        "users": 92,
+        "rate": 0.6086956521739131
+      },
+      "pValue": 0.25
+    },
+    {
+      "day": 10,
+      "A": {
+        "users": 101,
+        "rate": 0.5346534653465347
+      },
+      "B": {
+        "users": 100,
+        "rate": 0.59
+      },
+      "pValue": 0.429
+    },
+    {
+      "day": 11,
+      "A": {
+        "users": 102,
+        "rate": 0.5490196078431373
+      },
+      "B": {
+        "users": 102,
+        "rate": 0.6176470588235294
+      },
+      "pValue": 0.32
+    },
+    {
+      "day": 12,
+      "A": {
+        "users": 107,
+        "rate": 0.5420560747663551
+      },
+      "B": {
+        "users": 106,
+        "rate": 0.6415094339622641
+      },
+      "pValue": 0.14
+    },
+    {
+      "day": 13,
+      "A": {
+        "users": 108,
+        "rate": 0.5555555555555556
+      },
+      "B": {
+        "users": 108,
+        "rate": 0.6574074074074074
+      },
+      "pValue": 0.126
+    },
+    {
+      "day": 14,
+      "A": {
+        "users": 111,
+        "rate": 0.5495495495495496
+      },
+      "B": {
+        "users": 112,
+        "rate": 0.6428571428571429
+      },
+      "pValue": 0.156
+    }
+  ],
+  "segments": [
+    {
+      "segment": "P01",
+      "visitProb": 0.14285714285714285,
+      "clickProb": {
+        "A": 0.3,
+        "B": 0.55
+      },
+      "A": {
+        "exposures": 27,
+        "clicks": 14,
+        "ctr": 0.519
+      },
+      "B": {
+        "exposures": 27,
+        "clicks": 15,
+        "ctr": 0.556
+      }
+    },
+    {
+      "segment": "P02",
+      "visitProb": 0.07142857142857142,
+      "clickProb": {
+        "A": 0.2,
+        "B": 0.5
+      },
+      "B": {
+        "exposures": 17,
+        "clicks": 5,
+        "ctr": 0.294
+      },
+      "A": {
+        "exposures": 16,
+        "clicks": 4,
+        "ctr": 0.25
+      }
+    },
+    {
+      "segment": "P03",
+      "visitProb": 0.35714285714285715,
+      "clickProb": {
+        "A": 0.45,
+        "B": 0.4
+      },
+      "A": {
+        "exposures": 68,
+        "clicks": 30,
+        "ctr": 0.441
+      },
+      "B": {
+        "exposures": 71,
+        "clicks": 31,
+        "ctr": 0.437
+      }
+    },
+    {
+      "segment": "P04",
+      "visitProb": 0.07142857142857142,
+      "clickProb": {
+        "A": 0.2,
+        "B": 0.3
+      },
+      "A": {
+        "exposures": 15,
+        "clicks": 4,
+        "ctr": 0.267
+      },
+      "B": {
+        "exposures": 16,
+        "clicks": 4,
+        "ctr": 0.25
+      }
+    },
+    {
+      "segment": "P05",
+      "visitProb": 0.14285714285714285,
+      "clickProb": {
+        "A": 0.35,
+        "B": 0.55
+      },
+      "A": {
+        "exposures": 36,
+        "clicks": 12,
+        "ctr": 0.333
+      },
+      "B": {
+        "exposures": 22,
+        "clicks": 13,
+        "ctr": 0.591
+      }
+    },
+    {
+      "segment": "P06",
+      "visitProb": 0.04285714285714286,
+      "clickProb": {
+        "A": 0.1,
+        "B": 0.1
+      },
+      "A": {
+        "exposures": 9,
+        "clicks": 1,
+        "ctr": 0.111
+      },
+      "B": {
+        "exposures": 9,
+        "clicks": 0,
+        "ctr": 0
+      }
+    },
+    {
+      "segment": "P07",
+      "visitProb": 0.7142857142857143,
+      "clickProb": {
+        "A": 0.4,
+        "B": 0.35
+      },
+      "A": {
+        "exposures": 160,
+        "clicks": 78,
+        "ctr": 0.488
+      },
+      "B": {
+        "exposures": 154,
+        "clicks": 51,
+        "ctr": 0.331
+      }
+    },
+    {
+      "segment": "P08",
+      "visitProb": 0.07142857142857142,
+      "clickProb": {
+        "A": 0.2,
+        "B": 0.4
+      },
+      "A": {
+        "exposures": 14,
+        "clicks": 2,
+        "ctr": 0.143
+      },
+      "B": {
+        "exposures": 20,
+        "clicks": 7,
+        "ctr": 0.35
+      }
+    },
+    {
+      "segment": "P09",
+      "visitProb": 0.03571428571428571,
+      "clickProb": {
+        "A": 0.05,
+        "B": 0.1
+      },
+      "B": {
+        "exposures": 4,
+        "clicks": 0,
+        "ctr": 0
+      },
+      "A": {
+        "exposures": 14,
+        "clicks": 0,
+        "ctr": 0
+      }
+    },
+    {
+      "segment": "P10",
+      "visitProb": 0.14285714285714285,
+      "clickProb": {
+        "A": 0.4,
+        "B": 0.3
+      },
+      "A": {
+        "exposures": 30,
+        "clicks": 8,
+        "ctr": 0.267
+      },
+      "B": {
+        "exposures": 27,
+        "clicks": 8,
+        "ctr": 0.296
+      }
+    }
+  ]
+}

@@ -1,4 +1,23 @@
-# 실험 `kpi_layout` — KPI 카드 레벨 배지 강조
+# 실험 `kpi_layout`
+
+| 버전 | 기간 | 가설 | 결과 |
+|---|---|---|---|
+| **v2 (13주차)** | 2026-12-10 ~ | 배지 강조 + **다음 등급까지 남은 거리**를 보이면 카드 클릭률이 오른다 | 🔄 **Pivot** — [결정 문서](decision.md) |
+| v1 (11주차) | 2026-12-10 | 배지를 값 위에 크게 보이면 카드 클릭률이 오른다 | 유의하지 않음 (아래 기록) |
+
+## v2 실험 문서 (13주차)
+
+| 단계 | 문서 · 데이터 |
+|---|---|
+| 1. 사용자 시나리오 → 코드 | [scenarios.md](scenarios.md) — S1~S3, `nextLevel`, B v2 화면 ([A](screens/variant-A.png) · [B](screens/variant-B.png)) |
+| 2. LLM 페르소나 10명 피드백 | [feedback.md](feedback.md) — 요약·주제 분석, 원본 [feedback/P01~P10.json](feedback/), 페르소나 [personas.json](personas.json) |
+| 3. 2주 A/B 측정 | [two-week.md](two-week.md) — 14일 결과 (페르소나 행동 기반 시뮬레이션, 할당은 운영 API), 원본 [two-week.json](two-week.json) |
+| 4. 운영 지표 수집 · 주간 리포트 | Worker KV 집계 `GET /api/experiments/kpi_layout/stats` → [Experiment Report](../../.github/workflows/experiment-report.yml) (매주 월) → [`report` 이슈](https://github.com/HC1ab/example_RunCrew/issues?q=label%3Areport+label%3Aexperiment) |
+| 5. 결정 | [decision.md](decision.md) — Pivot (Zoom-in), 후속 실험 백로그 [`experiment` 라벨 이슈](https://github.com/HC1ab/example_RunCrew/issues?q=label%3Aexperiment+-label%3Areport) |
+
+---
+
+## v1 기록 (11주차) — KPI 카드 레벨 배지 강조
 
 | 항목 | 내용 |
 |---|---|
