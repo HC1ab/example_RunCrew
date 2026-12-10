@@ -69,7 +69,7 @@ Test Matrix = Node 20 / 22 / 24 × Ubuntu / Windows / macOS
 
 | 구성 요소 | 파일 | 역할 |
 |-----------|------|------|
-| 메인 파이프라인 | [`ci.yml`](.github/workflows/ci.yml) | 변경 감지 → Lint → Test → Build(`site`·`coverage` 아티팩트 업로드) → Deploy(아티팩트 다운로드 후 Pages 배포) → Notify → CI Result |
+| 메인 파이프라인 | [`ci.yml`](.github/workflows/ci.yml) | 변경 감지 → Lint → Test → Build(`site`·`coverage`·Pages 아티팩트 업로드) → Deploy(Pages 아티팩트 배포) → Notify → CI Result |
 | Reusable Workflow | [`reusable-node-test.yml`](.github/workflows/reusable-node-test.yml) | OS·Node 목록을 입력으로 받는 Matrix 테스트 |
 | Composite Action | [`setup-node-project`](.github/actions/setup-node-project/action.yml) | Node 설치 + 의존성 캐시 + `npm ci` (캐시 적중 시 설치 생략) |
 | DORA 수집 | [`dora-metrics.yml`](.github/workflows/dora-metrics.yml) | main 배포 완료, `incident` 이슈 변경, 매일 00:00 UTC, 수동 실행 시 지표 수집 |
