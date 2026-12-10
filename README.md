@@ -181,6 +181,23 @@ docker run --rm -e REPO=owner/repo -e GITHUB_TOKEN=<token> -v "$PWD/out:/out" gh
 
 **Canary** ([`canary.yml`](.github/workflows/canary.yml), 수동 실행): Workers 점진 배포로 1% → 10% → 50% → 100%. 단계마다 버전 오버라이드 헤더로 새 버전을 직접 검사하고, 전체 트래픽의 5xx도 확인합니다. 하나라도 실패하면 이전 버전 100%로 자동 롤백합니다. `inject_failure`를 켜면 새 버전에 `chaos_health_failure`가 켜져 롤백 경로를 검증할 수 있습니다.
 
+## 🧪 테스트 (Shift-Left)
+
+```bash
+npm test               # 단위·통합 테스트 (node:test)
+npm run test:coverage  # 커버리지 측정, line·branch·function 80% 미만이면 실패
+npm run test:e2e       # Playwright E2E (처음 한 번: npx playwright install chromium)
+```
+
+| 단계 | 내용 | 어디서 |
+|---|---|---|
+| 단위 테스트 | [`test/`](test/) — 지표 계산, GitHub 수집, CLI, 보안 리포트, Worker, Feature Flag, 실험 통계 | CI `Test` (Node 20·22·24 × 3 OS) |
+| 커버리지 | `scripts/**`, `worker/**` 전체. 라인 98.8% · 브랜치 96.2% · 함수 98.8% (기준 80%) | CI `Build` (미달 시 실패, `coverage` 아티팩트) |
+| 특성화 테스트 | 테스트 없던 수집 CLI를 실제 프로세스로 실행해 현재 동작 고정 → 리팩토링 안전망 ([`dora-cli.test.mjs`](test/dora-cli.test.mjs)) | CI `Test` |
+| E2E | 대시보드 사용자 시나리오 ([`e2e/`](e2e/)), 실패 시 스크린샷·트레이스 아티팩트 | [`e2e.yml`](.github/workflows/e2e.yml) |
+
+TDD로 만든 [`scripts/experiment/stats.mjs`](scripts/experiment/stats.mjs)(A/B 실험 통계)는 기능마다 `[red]` → `[green]` → `[refactor]` 커밋으로 남아 있습니다 ([12주차 가이드](docs/submission/week12.md#tdd-커밋-기록)).
+
 ## 📂 프로젝트 구조
 
 ```
