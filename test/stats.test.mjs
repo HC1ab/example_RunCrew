@@ -66,3 +66,20 @@ describe("3. 두 비율 차이 검정 twoProportionTest", () => {
     assert.equal(stats.twoProportionTest({ successes: 0, n: 10 }, { successes: 0, n: 10 }).pValue, 1);
   });
 });
+
+describe("4. 필요 표본 수 sampleSizePerVariant", () => {
+  it("기준 30% → 40% (10%p), α=0.05, 검정력 80%면 variant당 356명", () => {
+    assert.equal(stats.sampleSizePerVariant({ baseline: 0.3, mde: 0.1 }), 356);
+  });
+
+  it("검출하려는 차이가 작을수록, 검정력이 높을수록 더 많이 필요하다", () => {
+    const base = stats.sampleSizePerVariant({ baseline: 0.3, mde: 0.1 });
+    assert.ok(stats.sampleSizePerVariant({ baseline: 0.3, mde: 0.05 }) > base * 3);
+    assert.ok(stats.sampleSizePerVariant({ baseline: 0.3, mde: 0.1, power: 0.9 }) > base);
+  });
+
+  it("말이 안 되는 입력은 거부한다", () => {
+    assert.throws(() => stats.sampleSizePerVariant({ baseline: 0.3, mde: 0 }), RangeError);
+    assert.throws(() => stats.sampleSizePerVariant({ baseline: 0.95, mde: 0.1 }), RangeError);
+  });
+});

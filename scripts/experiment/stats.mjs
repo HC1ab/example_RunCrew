@@ -53,3 +53,7 @@ export function twoProportionTest(a, b, alpha = 0.05) {
   const pValue = 2 * (1 - normalCdf(Math.abs(z)));
   return { diff, z, pValue, significant: pValue < alpha };
 }
+
+export function sampleSizePerVariant() {
+  throw new Error("not implemented");
+}
