@@ -111,10 +111,13 @@ export function analyzeExperiment(events, { conversionEvent, exposureEvent = "ex
   const baseline = summary[variants[0]].rate;
   const requiredPerVariant = baseline > 0 && baseline + mde < 1 ? sampleSizePerVariant({ baseline, mde }) : null;
 
-  let decision;
-  if (srm.mismatch) decision = "무효 (표본 비율 불일치: 할당 또는 추적 오류 확인)";
-  else if (test.significant) decision = test.diff > 0 ? `${variants[1]} 채택` : `${variants[0]} 유지`;
-  else decision = `결론 없음 (variant당 ${requiredPerVariant ?? "?"}명 필요, 현재 ${Math.min(a.n, b.n)}명)`;
-
+  const decision = decide({ srm, test, variants, requiredPerVariant, smallest: Math.min(a.n, b.n) });
   return { variants: summary, test, srm, excluded, requiredPerVariant, decision };
+}
+
+// 판정 규칙: SRM이면 무효 → 유의하면 높은 쪽 → 아니면 결론 없음(필요 표본 수 안내)
+function decide({ srm, test, variants: [control, treatment], requiredPerVariant, smallest }) {
+  if (srm.mismatch) return "무효 (표본 비율 불일치: 할당 또는 추적 오류 확인)";
+  if (test.significant) return test.diff > 0 ? `${treatment} 채택` : `${control} 유지`;
+  return `결론 없음 (variant당 ${requiredPerVariant ?? "?"}명 필요, 현재 ${smallest}명)`;
 }
