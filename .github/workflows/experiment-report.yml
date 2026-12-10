@@ -48,7 +48,7 @@ jobs:
           {
             echo "### 📋 실험 백로그"
             echo
-            gh issue list -R "$REPO" --label experiment --state all --limit 20 \
+            gh issue list -R "$REPO" --label experiment --state all --limit 20 --search "-label:report" \
               --json number,title,state --jq '.[] | "- \(if .state == "OPEN" then "⬜" else "✅" end) #\(.number) \(.title)"'
             echo
             echo "---"

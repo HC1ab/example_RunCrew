@@ -74,7 +74,8 @@
     a.kpi-link { display: block; color: inherit; text-decoration: none; }
     a.kpi-link:hover .card, a.kpi-link:focus-visible .card { border-color: var(--accent); }
     .kpi-variant-B .badge { font-size: 14px; padding: 3px 12px; margin-bottom: 4px; }
-    .kpi-next { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--accent); }
+    /* 안내가 없는 카드(MTTR 데이터 없음)도 같은 높이를 유지 — 페르소나 10명 전원 지적 */
+    .kpi-next { margin-top: 6px; min-height: 1.5em; font-size: 12px; font-weight: 600; color: var(--accent); }
     .guide td:first-child { white-space: nowrap; }
     footer.meta { margin-top: 16px; }
   </style>

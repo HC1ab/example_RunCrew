@@ -198,6 +198,17 @@ npm run test:e2e       # Playwright E2E (처음 한 번: npx playwright install 
 
 TDD로 만든 [`scripts/experiment/stats.mjs`](scripts/experiment/stats.mjs)(A/B 실험 통계)는 기능마다 `[red]` → `[green]` → `[refactor]` 커밋으로 남아 있습니다 ([12주차 가이드](docs/submission/week12.md#tdd-커밋-기록)).
 
+## 🔬 Lean 실험 (Build → Measure → Learn)
+
+| 단계 | 내용 |
+|---|---|
+| Build | 사용자 시나리오 S1 "다음에 무엇을 개선할지 바로 알고 싶다" → 지표별 다음 등급까지 남은 거리 → `kpi_layout` B v2 ([시나리오](experiments/kpi-layout/scenarios.md)) |
+| Measure | LLM 페르소나 10명 피드백 ([요약](experiments/kpi-layout/feedback.md)) · 2주 A/B ([결과](experiments/kpi-layout/two-week.md), 페르소나 행동 기반 시뮬레이션) · 운영 이벤트는 Workers KV에 집계 (`/api/experiments/kpi_layout/stats`) |
+| Learn | 🔄 **Pivot** — 배지 강조는 유지, "Elite까지 N회 더" 처방은 접고 추세(▲▼)로 ([결정](experiments/kpi-layout/decision.md)) |
+| 자동화 | `experiment` 라벨 이슈 = 실험 백로그, [Experiment Report](.github/workflows/experiment-report.yml)가 매주 월요일 리포트 이슈 생성 |
+
+전체 기록: [`experiments/kpi-layout/`](experiments/kpi-layout/)
+
 ## 📂 프로젝트 구조
 
 ```
