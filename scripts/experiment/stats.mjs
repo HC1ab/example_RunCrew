@@ -30,6 +30,13 @@ export function normalQuantile(p) {
   return (horner(a, r) * q) / horner([...b, 1], r);
 }
 
-export function wilsonInterval() {
-  throw new Error("not implemented");
+// 성공 비율의 Wilson 점수 신뢰구간. 표본이 작거나 비율이 0·1에 가까워도 0~1을 벗어나지 않는다
+export function wilsonInterval(successes, n, confidence = 0.95) {
+  if (!(n > 0) || successes < 0 || successes > n) throw new RangeError(`invalid sample: ${successes}/${n}`);
+  const z = normalQuantile(1 - (1 - confidence) / 2);
+  const rate = successes / n;
+  const denom = 1 + (z * z) / n;
+  const center = (rate + (z * z) / (2 * n)) / denom;
+  const margin = (z * Math.sqrt((rate * (1 - rate)) / n + (z * z) / (4 * n * n))) / denom;
+  return { rate, low: Math.max(0, center - margin), high: Math.min(1, center + margin) };
 }
