@@ -3,7 +3,7 @@ import globals from "globals";
 
 export default [
   {
-    ignores: ["node_modules/", "coverage/", "metrics/", "dashboard/"],
+    ignores: ["node_modules/", "coverage/", "metrics/", "dashboard/", "test-results/", "playwright-report/"],
   },
   js.configs.recommended,
   {

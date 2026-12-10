@@ -15,3 +15,7 @@ Thumbs.db
 
 # 로컬에서 실행한 DORA 지표 (CI는 dora-metrics 브랜치에 저장)
 metrics/
+
+# Playwright 결과 (CI는 실패 시 아티팩트로 저장)
+test-results/
+playwright-report/

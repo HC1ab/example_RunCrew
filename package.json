@@ -29,11 +29,13 @@
   "scripts": {
     "lint": "eslint .",
     "test": "node --test",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=scripts/dora/** --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80",
-    "collect": "node scripts/dora-metrics.mjs"
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=scripts/** --test-coverage-include=worker/** --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80",
+    "collect": "node scripts/dora-metrics.mjs",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
     "eslint": "^10.16.0",
     "globals": "^17.15.0"
   }
