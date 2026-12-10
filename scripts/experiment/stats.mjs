@@ -54,6 +54,14 @@ export function twoProportionTest(a, b, alpha = 0.05) {
   return { diff, z, pValue, significant: pValue < alpha };
 }
 
-export function sampleSizePerVariant() {
-  throw new Error("not implemented");
+// 기준 비율에서 mde(절대 %p)만큼의 차이를 검출하는 데 필요한 variant당 표본 수 (양측 검정)
+export function sampleSizePerVariant({ baseline, mde, alpha = 0.05, power = 0.8 }) {
+  const target = baseline + mde;
+  if (!(mde > 0) || !(baseline > 0) || !(target < 1)) throw new RangeError(`invalid baseline/mde: ${baseline}/${mde}`);
+  const avg = (baseline + target) / 2;
+  const zAlpha = normalQuantile(1 - alpha / 2);
+  const zPower = normalQuantile(power);
+  const numerator =
+    zAlpha * Math.sqrt(2 * avg * (1 - avg)) + zPower * Math.sqrt(baseline * (1 - baseline) + target * (1 - target));
+  return Math.ceil((numerator * numerator) / (mde * mde));
 }
