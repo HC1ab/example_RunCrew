@@ -15,7 +15,7 @@
 | 9 | GitHub Packages · Docker · 의존성 보안 자동화 | https://github.com/HC1ab/example_RunCrew#-패키지로-사용하기 | ✅ | [week09.md](week09.md) |
 | 10 | 멀티 플랫폼 배포 자동화 | https://github.com/HC1ab/example_RunCrew#-멀티-플랫폼-배포 | ✅ | [week10.md](week10.md) |
 | 11 | Feature Flags · 점진적 배포 | https://github.com/HC1ab/example_RunCrew#-feature-flags--ab-실험--canary | ✅ | [week11.md](week11.md) |
-| 12 | Shift-Left 테스트 자동화 | — | ⬜ 미진행 | — |
+| 12 | Shift-Left 테스트 자동화 | https://github.com/HC1ab/example_RunCrew#-테스트-shift-left | ✅ | [week12.md](week12.md) |
 | 13 | Lean Startup 실험 운영 | — | ⬜ 미진행 | — |
 | 18 (추가) | 과제 5. BML 기반 Lean PRD Skill | https://github.com/HC1ab/runcrew-lean-prd (태그 `v1.0`) | ✅ | [assignment5-lean-prd.md](assignment5-lean-prd.md) |
 
