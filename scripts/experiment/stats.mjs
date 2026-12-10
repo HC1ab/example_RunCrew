@@ -41,6 +41,15 @@ export function wilsonInterval(successes, n, confidence = 0.95) {
   return { rate, low: Math.max(0, center - margin), high: Math.min(1, center + margin) };
 }
 
-export function twoProportionTest() {
-  throw new Error("not implemented");
+// 두 그룹 성공 비율 차이(B − A)의 양측 z-검정 (합동 비율 사용)
+export function twoProportionTest(a, b, alpha = 0.05) {
+  const pa = a.successes / a.n;
+  const pb = b.successes / b.n;
+  const pooled = (a.successes + b.successes) / (a.n + b.n);
+  const se = Math.sqrt(pooled * (1 - pooled) * (1 / a.n + 1 / b.n));
+  const diff = pb - pa;
+  if (se === 0) return { diff, z: 0, pValue: 1, significant: false };
+  const z = diff / se;
+  const pValue = 2 * (1 - normalCdf(Math.abs(z)));
+  return { diff, z, pValue, significant: pValue < alpha };
 }
