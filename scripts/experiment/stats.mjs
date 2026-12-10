@@ -80,6 +80,41 @@ export function srmCheck(observed, ratio = [0.5, 0.5]) {
   return { chiSquare, pValue, mismatch: pValue < 0.001 };
 }
 
-export function analyzeExperiment() {
-  throw new Error("not implemented");
+// 실험 이벤트 로그({ user, variant, event, clientVariantMismatch? }[])를 사용자 기준으로 집계해 결론을 낸다.
+// - 노출(exposure)된 사용자만 분모에 넣고, 노출 없이 들어온 전환과 variant 불일치 이벤트는 제외한다
+// - SRM이면 결과를 믿지 않고, 유의하지 않으면 mde를 검출하는 데 필요한 표본 수를 함께 돌려준다
+export function analyzeExperiment(events, { conversionEvent, exposureEvent = "exposure", variants = ["A", "B"], mde = 0.1 } = {}) {
+  const exposed = new Map(variants.map((v) => [v, new Set()]));
+  const converted = new Map(variants.map((v) => [v, new Set()]));
+  const excluded = { withoutExposure: 0, variantMismatch: 0 };
+
+  for (const e of events) {
+    if (e.clientVariantMismatch) excluded.variantMismatch++;
+    else if (e.event === exposureEvent) exposed.get(e.variant)?.add(e.user);
+  }
+  for (const e of events) {
+    if (e.event !== conversionEvent || e.clientVariantMismatch) continue;
+    if (exposed.get(e.variant)?.has(e.user)) converted.get(e.variant).add(e.user);
+    else excluded.withoutExposure++;
+  }
+
+  const summary = Object.fromEntries(
+    variants.map((v) => {
+      const users = exposed.get(v).size;
+      const conversions = converted.get(v).size;
+      return [v, { users, conversions, ...(users ? wilsonInterval(conversions, users) : { rate: null, low: null, high: null }) }];
+    }),
+  );
+  const [a, b] = variants.map((v) => ({ successes: summary[v].conversions, n: summary[v].users }));
+  const test = twoProportionTest(a, b);
+  const srm = srmCheck([a.n, b.n]);
+  const baseline = summary[variants[0]].rate;
+  const requiredPerVariant = baseline > 0 && baseline + mde < 1 ? sampleSizePerVariant({ baseline, mde }) : null;
+
+  let decision;
+  if (srm.mismatch) decision = "무효 (표본 비율 불일치: 할당 또는 추적 오류 확인)";
+  else if (test.significant) decision = test.diff > 0 ? `${variants[1]} 채택` : `${variants[0]} 유지`;
+  else decision = `결론 없음 (variant당 ${requiredPerVariant ?? "?"}명 필요, 현재 ${Math.min(a.n, b.n)}명)`;
+
+  return { variants: summary, test, srm, excluded, requiredPerVariant, decision };
 }
