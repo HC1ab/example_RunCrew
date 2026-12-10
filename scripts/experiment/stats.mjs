@@ -66,6 +66,16 @@ export function sampleSizePerVariant({ baseline, mde, alpha = 0.05, power = 0.8 
   return Math.ceil((numerator * numerator) / (mde * mde));
 }
 
-export function srmCheck() {
-  throw new Error("not implemented");
+// Sample Ratio Mismatch: 실제 variant 인원이 설계 비율과 다른지 카이제곱 검정으로 확인한다.
+// 업계 관행대로 p < 0.001이면 할당·추적 버그로 보고 실험 결과를 믿지 않는다.
+// shortcut: variant 2개(자유도 1)만 지원, 3개 이상 실험이 생기면 카이제곱 분포 CDF를 일반화
+export function srmCheck(observed, ratio = [0.5, 0.5]) {
+  if (observed.length !== 2 || ratio.length !== 2) throw new RangeError("srmCheck supports exactly 2 variants");
+  const total = observed[0] + observed[1];
+  const chiSquare = observed.reduce((sum, o, i) => {
+    const expected = total * ratio[i];
+    return sum + ((o - expected) ** 2) / expected;
+  }, 0);
+  const pValue = 2 * (1 - normalCdf(Math.sqrt(chiSquare)));
+  return { chiSquare, pValue, mismatch: pValue < 0.001 };
 }
