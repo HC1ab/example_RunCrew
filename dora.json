@@ -1,6 +1,6 @@
 {
   "repository": "HC1ab/example_RunCrew",
-  "generatedAt": "2026-12-09T23:19:09.028Z",
+  "generatedAt": "2026-12-10T00:09:10.992Z",
   "windowDays": 30,
   "metrics": {
     "deploymentFrequency": {
@@ -13,11 +13,11 @@
       "level": "Elite"
     },
     "changeFailureRate": {
-      "failedDeployments": 0,
+      "failedDeployments": 1,
       "incidents": 0,
-      "totalDeployments": 11,
-      "rate": 0,
-      "level": "Elite"
+      "totalDeployments": 12,
+      "rate": 0.0833,
+      "level": "High"
     },
     "mttr": {
       "resolvedIncidents": 0,
@@ -28,44 +28,44 @@
   },
   "weekly": [
     {
-      "weekStart": "2026-10-14",
+      "weekStart": "2026-10-15",
       "success": 4,
       "failure": 0
     },
     {
-      "weekStart": "2026-10-21",
+      "weekStart": "2026-10-22",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-10-28",
+      "weekStart": "2026-10-29",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-04",
+      "weekStart": "2026-11-05",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-11",
+      "weekStart": "2026-11-12",
       "success": 6,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-18",
+      "weekStart": "2026-11-19",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-25",
+      "weekStart": "2026-11-26",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-12-02",
+      "weekStart": "2026-12-03",
       "success": 5,
-      "failure": 0
+      "failure": 1
     }
   ],
   "deployments": [
@@ -167,6 +167,14 @@
       "state": "success",
       "commitCount": 7,
       "leadTimeHours": 18.56
+    },
+    {
+      "id": 8426800505,
+      "sha": "10563f92449f9d4b8f37b31c82052ed8829583f3",
+      "createdAt": "2026-12-10T00:08:28Z",
+      "finishedAt": "2026-12-10T00:08:42Z",
+      "state": "failure",
+      "leadTimeHours": null
     }
   ],
   "incidents": []
