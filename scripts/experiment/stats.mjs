@@ -40,3 +40,7 @@ export function wilsonInterval(successes, n, confidence = 0.95) {
   const margin = (z * Math.sqrt((rate * (1 - rate)) / n + (z * z) / (4 * n * n))) / denom;
   return { rate, low: Math.max(0, center - margin), high: Math.min(1, center + margin) };
 }
+
+export function twoProportionTest() {
+  throw new Error("not implemented");
+}

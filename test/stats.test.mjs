@@ -45,3 +45,24 @@ describe("2. 비율 신뢰구간 wilsonInterval", () => {
     assert.throws(() => stats.wilsonInterval(5, 3), RangeError);
   });
 });
+
+describe("3. 두 비율 차이 검정 twoProportionTest", () => {
+  it("차이가 작으면 유의하지 않다 (36/100 vs 39/100)", () => {
+    const t = stats.twoProportionTest({ successes: 36, n: 100 }, { successes: 39, n: 100 });
+    close(t.diff, 0.03);
+    close(t.z, 0.438, 1e-2);
+    assert.ok(t.pValue > 0.6 && t.pValue < 0.7, `p=${t.pValue}`);
+    assert.equal(t.significant, false);
+  });
+
+  it("차이가 크면 유의하다 (300/1000 vs 400/1000)", () => {
+    const t = stats.twoProportionTest({ successes: 300, n: 1000 }, { successes: 400, n: 1000 });
+    assert.ok(t.pValue < 0.001);
+    assert.equal(t.significant, true);
+    assert.ok(t.z > 0, "B가 높으면 z는 양수");
+  });
+
+  it("두 그룹 모두 0% 또는 100%면 p=1", () => {
+    assert.equal(stats.twoProportionTest({ successes: 0, n: 10 }, { successes: 0, n: 10 }).pValue, 1);
+  });
+});
