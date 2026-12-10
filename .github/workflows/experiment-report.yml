@@ -1,0 +1,70 @@
+name: Experiment Report
+
+# 실험 주간 리포트 자동화
+# 1) 운영 DORA API에서 실험 지표(일별 노출·클릭, KV 집계)를 가져온다
+# 2) scripts/experiment/report.mjs로 클릭률·유의성·SRM을 판정한다
+# 3) 실험 백로그(`experiment` 라벨 이슈) 현황을 붙여 `report` 이슈로 올리고, 진행 중 실험 이슈에 링크를 남긴다
+on:
+  schedule:
+    - cron: "10 0 * * 1" # 매주 월요일 09:10 KST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  deployments: read
+  issues: write
+
+env:
+  EXPERIMENT: kpi_layout
+  # 13주차 B v2(다음 레벨 안내) 배포일. 이전 데이터는 v1이라 제외한다
+  FROM: "2026-12-10"
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Fetch experiment stats
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          id=$(gh api "repos/$REPO/deployments?environment=cloudflare-workers&per_page=1" --jq '.[0].id')
+          url=$(gh api "repos/$REPO/deployments/$id/statuses?per_page=1" --jq '.[0].environment_url')
+          curl -fsS "$url/api/experiments/$EXPERIMENT/stats" > stats.json
+          jq '{storage, totals}' stats.json
+
+      - name: Build report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/experiment/report.mjs stats.json --from "$FROM" > report.md
+          {
+            echo "### 📋 실험 백로그"
+            echo
+            gh issue list -R "$REPO" --label experiment --state all --limit 20 \
+              --json number,title,state --jq '.[] | "- \(if .state == "OPEN" then "⬜" else "✅" end) #\(.number) \(.title)"'
+            echo
+            echo "---"
+            echo "🤖 [Experiment Report 실행]($RUN_URL)이 자동으로 만든 리포트입니다."
+          } >> report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Publish report issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          title="🧪 실험 주간 리포트 — $EXPERIMENT ($(date -u +%Y-%m-%d))"
+          url=$(gh issue create -R "$REPO" --title "$title" --label report --label experiment --body-file report.md)
+          echo "created $url"
+          # 진행 중인 실험 이슈(제목에 실험 이름)에 리포트 링크를 남긴다
+          for n in $(gh issue list -R "$REPO" --label experiment --state open --search "$EXPERIMENT in:title" --json number --jq '.[].number'); do
+            gh issue comment "$n" -R "$REPO" --body "📈 이번 주 리포트: $url"
+          done

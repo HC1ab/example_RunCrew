@@ -88,3 +88,38 @@ export function buildEvent(body, now = Date.now()) {
     },
   };
 }
+
+// ── 실험 지표 집계 (Workers KV) ───────────────────────────────────────
+// 키: <실험>:<날짜>:<variant>:<이벤트>, 개수는 메타데이터에 둬서 list 한 번으로 모두 읽는다.
+// shortcut: get → put 사이에 동시 요청이 오면 1건이 빠질 수 있음 (KV는 원자적 증가가 없음),
+//           트래픽이 초당 수 건을 넘으면 Durable Object나 Analytics Engine으로 바꾼다
+export async function countEvent(kv, record) {
+  // 시뮬레이션 사용자(sim-*)는 실제 운영 지표에 섞지 않는다
+  if (!kv || record.user.startsWith("sim-")) return;
+  const key = `${record.experiment}:${record.at.slice(0, 10)}:${record.variant}:${record.event}`;
+  const { metadata } = await kv.getWithMetadata(key);
+  const count = (metadata?.count ?? 0) + 1;
+  await kv.put(key, String(count), { metadata: { count } });
+}
+
+export async function experimentStats(kv, experiment) {
+  const exp = EXPERIMENTS[experiment];
+  if (!exp) return null;
+  const empty = () => Object.fromEntries(exp.events.map((e) => [e, 0]));
+  const byDate = {};
+  const totals = Object.fromEntries(exp.variants.map((v) => [v, empty()]));
+  let cursor;
+  do {
+    const page = kv ? await kv.list({ prefix: `${experiment}:`, cursor }) : { keys: [], list_complete: true };
+    for (const { name, metadata } of page.keys) {
+      const [, date, variant, event] = name.split(":");
+      if (!totals[variant] || !(event in totals[variant])) continue;
+      byDate[date] ??= Object.fromEntries(exp.variants.map((v) => [v, empty()]));
+      byDate[date][variant][event] += metadata?.count ?? 0;
+      totals[variant][event] += metadata?.count ?? 0;
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  const days = Object.keys(byDate).sort().map((date) => ({ date, ...byDate[date] }));
+  return { experiment, description: exp.description, variants: exp.variants, events: exp.events, totals, days };
+}

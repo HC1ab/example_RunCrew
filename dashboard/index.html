@@ -74,6 +74,7 @@
     a.kpi-link { display: block; color: inherit; text-decoration: none; }
     a.kpi-link:hover .card, a.kpi-link:focus-visible .card { border-color: var(--accent); }
     .kpi-variant-B .badge { font-size: 14px; padding: 3px 12px; margin-bottom: 4px; }
+    .kpi-next { margin-top: 6px; font-size: 12px; font-weight: 600; color: var(--accent); }
     .guide td:first-child { white-space: nowrap; }
     footer.meta { margin-top: 16px; }
   </style>
@@ -162,27 +163,32 @@
         value: `${m.deploymentFrequency.perWeek}회/주`,
         sub: `기간 내 성공 배포 ${m.deploymentFrequency.total}회`,
         level: m.deploymentFrequency.level,
+        next: m.deploymentFrequency.next,
       },
       {
         label: "Lead Time for Changes",
         value: fmtHours(m.leadTime.medianHours),
         sub: "커밋 → 배포 (중앙값)",
         level: m.leadTime.level,
+        next: m.leadTime.next,
       },
       {
         label: "Change Failure Rate",
         value: cfr.rate == null ? "-" : `${(cfr.rate * 100).toFixed(1)}%`,
         sub: `실패 배포 ${cfr.failedDeployments} + incident ${cfr.incidents} / 배포 ${cfr.totalDeployments}`,
         level: cfr.level,
+        next: cfr.next,
       },
       {
         label: "MTTR",
         value: fmtHours(m.mttr.meanHours),
         sub: `해결 ${m.mttr.resolvedIncidents}건 · 진행 중 ${m.mttr.openIncidents}건`,
         level: m.mttr.level,
+        next: m.mttr.next,
       },
     ];
-    // 실험 kpi_layout — A: 기존 배치(값 아래 작은 배지), B: 레벨 배지를 값 위에 크게
+    // 실험 kpi_layout — A: 기존 배치(값 아래 작은 배지)
+    // B(v2, 13주차): 레벨 배지를 값 위에 크게 + 다음 레벨까지 남은 거리 (사용자 시나리오 S1·S2)
     const el = document.getElementById("kpis");
     el.className = `kpis kpi-variant-${variant}`;
     el.innerHTML = cards.map((c) => `
@@ -192,6 +198,7 @@
           ${variant === "B" ? `<div>${badge(c.level)}</div>` : ""}
           <div class="kpi-value">${c.value}</div>
           <div class="kpi-sub">${variant === "B" ? "" : badge(c.level)} ${c.sub}</div>
+          ${variant === "B" ? `<div class="kpi-next">${c.next ? `🎯 ${c.next.message}` : c.level === "Elite" ? "🏆 최고 등급 유지 중" : ""}</div>` : ""}
         </div>
       </a>`).join("");
   }

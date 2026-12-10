@@ -65,6 +65,9 @@ jobs:
           echo "url=https://$WORKER.$sub.workers.dev" >> "$GITHUB_OUTPUT"
           echo "stable version: $stable"
 
+      - name: Bind experiment KV
+        run: bash worker/ensure-kv.sh
+
       - name: Upload new version (not deployed yet)
         id: upload
         working-directory: worker

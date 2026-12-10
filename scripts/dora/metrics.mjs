@@ -63,6 +63,26 @@ export const levels = {
             : "Low",
 };
 
+// 등급 경계값 (좋은 등급부터, 위 levels와 같은 기준). 다음 등급까지 남은 거리 계산에 쓴다
+const LADDER = {
+  deploymentFrequency: { steps: [7, 1, 0.25], unit: (gap) => `주 ${gap}회 더 배포` },
+  leadTime: { steps: [HOURS_PER_DAY, HOURS_PER_WEEK, HOURS_PER_MONTH], unit: (gap) => `${gap}시간 단축` },
+  changeFailureRate: { steps: [0.05, 0.1, 0.15], scale: 100, unit: (gap) => `실패율 ${gap}%p 감소` },
+  mttr: { steps: [1, HOURS_PER_DAY, HOURS_PER_WEEK], unit: (gap) => `${gap}시간 단축` },
+};
+const ORDER = ["Elite", "High", "Medium", "Low"];
+
+// 사용자 시나리오 S1("다음에 뭘 개선해야 하는지 바로 알고 싶다")에서 나온 기능.
+// 현재 등급 바로 위 등급의 경계값까지 남은 거리를 돌려준다. Elite이거나 값이 없으면 null
+export function nextLevel(metric, value) {
+  const current = levels[metric](value);
+  const idx = ORDER.indexOf(current);
+  if (value == null || idx <= 0) return null;
+  const { steps, scale = 1, unit } = LADDER[metric];
+  const gap = round(Math.abs(steps[idx - 1] - value) * scale);
+  return { level: ORDER[idx - 1], gap, message: `${ORDER[idx - 1]}까지 ${unit(gap)}` };
+}
+
 // 배포에 포함된 커밋들의 리드 타임(시간)을 계산한다. 지표 갱신 커밋은 제외
 export function leadTimesFor(commits, finishedAt) {
   return commits
@@ -116,10 +136,12 @@ export function computeReport({ repository, deployments, incidents, now, windowD
         total: successes.length,
         perWeek: round(perWeek),
         level: levels.deploymentFrequency(perWeek),
+        next: nextLevel("deploymentFrequency", perWeek),
       },
       leadTime: {
         medianHours: round(leadTimeHours),
         level: levels.leadTime(leadTimeHours),
+        next: nextLevel("leadTime", leadTimeHours),
       },
       changeFailureRate: {
         failedDeployments: failures.length,
@@ -127,12 +149,14 @@ export function computeReport({ repository, deployments, incidents, now, windowD
         totalDeployments: windowDeploys.length,
         rate: round(failureRate, 4),
         level: levels.changeFailureRate(failureRate),
+        next: nextLevel("changeFailureRate", failureRate),
       },
       mttr: {
         resolvedIncidents: resolved.length,
         openIncidents: windowIncidents.length - resolved.length,
         meanHours: round(mttrHours),
         level: levels.mttr(mttrHours),
+        next: nextLevel("mttr", mttrHours),
       },
     },
     weekly: weeklySeries(deployments, now),
