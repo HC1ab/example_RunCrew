@@ -4,9 +4,10 @@
 // GET /api/metrics  dora-metrics 브랜치의 dora.json을 CORS와 캐시를 붙여 그대로 전달
 // GET /api/history  일별 지표 기록 (history_api 플래그가 켜졌을 때만)
 // GET /api/flags?user=<id>   사용자별 Feature Flag와 실험 variant
-// POST /api/events  실험 이벤트(exposure, kpi_click) 기록 → Workers Logs
+// POST /api/events  실험 이벤트(exposure, kpi_click) 기록 → Workers Logs + KV 일별 집계
+// GET /api/experiments/<이름>/stats  실험 variant별·일별 이벤트 수
 
-import { buildEvent, evaluate, isEnabled } from "./flags.mjs";
+import { buildEvent, countEvent, evaluate, experimentStats, isEnabled } from "./flags.mjs";
 
 const DATA_BRANCH = "https://raw.githubusercontent.com/HC1ab/example_RunCrew/dora-metrics";
 export const METRICS_URL = `${DATA_BRANCH}/dora.json`;
@@ -60,6 +61,12 @@ export async function handle(request, { env = {}, fetchImpl = fetch, now = Date.
     const { record, error } = buildEvent(body, now);
     if (error) return json({ error }, 400);
     console.log(JSON.stringify(record));
+    try {
+      await countEvent(env.EXPERIMENT_KV, record);
+    } catch (err) {
+      // 집계 실패가 이벤트 수신을 막지 않게 한다 (원본은 Workers Logs에 남아 있음)
+      console.error(`[dora-api] experiment count failed: ${err.message}`);
+    }
     return json({ accepted: true, variant: record.variant }, 202);
   }
 
@@ -73,6 +80,13 @@ export async function handle(request, { env = {}, fetchImpl = fetch, now = Date.
       return json({ status: "error", version, versionId, reason: "chaos_health_failure" }, 500);
     }
     return json({ status: "ok", version, versionId, time: new Date(now).toISOString() });
+  }
+
+  const statsMatch = pathname.match(/^\/api\/experiments\/([\w-]+)\/stats$/);
+  if (statsMatch) {
+    const stats = await experimentStats(env.EXPERIMENT_KV, statsMatch[1]);
+    if (!stats) return json({ error: "unknown experiment" }, 404);
+    return json({ ...stats, storage: env.EXPERIMENT_KV ? "kv" : "none" }, 200, { "cache-control": "no-store" });
   }
 
   if (pathname === "/api/flags") {
@@ -113,7 +127,7 @@ export async function handle(request, { env = {}, fetchImpl = fetch, now = Date.
   }
 
   return json(
-    { error: "not found", routes: ["/health", "/ready", "/api/metrics", "/api/history", "/api/flags", "/api/events"] },
+    { error: "not found", routes: ["/health", "/ready", "/api/metrics", "/api/history", "/api/flags", "/api/events", "/api/experiments/<name>/stats"] },
     404,
   );
 }

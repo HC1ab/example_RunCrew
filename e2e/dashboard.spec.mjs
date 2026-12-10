@@ -1,42 +1,11 @@
 // 시나리오: 베타 사용자가 대시보드에 들어와 B variant KPI 카드를 보고, 카드를 눌러 지표 설명으로 이동한다.
-// 외부 네트워크(지표 데이터, DORA API, Chart.js CDN, GitHub)는 모두 가짜 응답으로 바꿔 결과가 항상 같게 한다.
+// 외부 네트워크는 fixtures.mjs의 가짜 응답으로 바꿔 결과가 항상 같게 한다.
 import { expect, test } from "@playwright/test";
 
-const API = "https://api.e2e.test";
-
-const report = {
-  repository: "HC1ab/example_RunCrew",
-  generatedAt: "2026-12-10T00:00:00Z",
-  windowDays: 30,
-  metrics: {
-    deploymentFrequency: { total: 9, perWeek: 2.1, level: "High" },
-    leadTime: { medianHours: 0.5, level: "Elite" },
-    changeFailureRate: { rate: 0, failedDeployments: 0, incidents: 0, totalDeployments: 9, level: "Elite" },
-    mttr: { meanHours: null, resolvedIncidents: 0, openIncidents: 0, level: null },
-  },
-  weekly: [{ weekStart: "2026-12-07", success: 3, failure: 0 }],
-  deployments: [{ sha: "abcdef1234", state: "success", finishedAt: "2026-12-09T00:00:00Z", commitCount: 2, leadTimeHours: 0.5 }],
-  incidents: [],
-};
-
-const flags = {
-  user: "beta-tester",
-  flags: { history_api: true, dashboard_level_guide: true, maintenance_banner: true, chaos_health_failure: false },
-  experiments: { kpi_layout: "B" },
-};
+import { flags, mockNetwork } from "./fixtures.mjs";
 
 test("베타 사용자는 B variant와 베타 기능을 보고, 노출·클릭 이벤트가 기록된다", async ({ page }) => {
-  const events = [];
-  await page.route("**/config.json", (r) => r.fulfill({ json: { apiBase: API } }));
-  await page.route("https://raw.githubusercontent.com/**", (r) => r.fulfill({ json: report }));
-  await page.route("https://cdnjs.cloudflare.com/**", (r) =>
-    r.fulfill({ contentType: "text/javascript", body: "window.Chart = class { static defaults = { font: {} }; };" }),
-  );
-  await page.route(`${API}/api/flags?user=beta-tester`, (r) => r.fulfill({ json: flags }));
-  await page.route(`${API}/api/events`, async (r) => {
-    events.push(JSON.parse(r.request().postData()));
-    await r.fulfill({ status: 202, json: { accepted: true, variant: "B" } });
-  });
+  const events = await mockNetwork(page, flags);
   await page.route("https://github.com/**", (r) => r.fulfill({ contentType: "text/html", body: "<h1>DORA 문서</h1>" }));
 
   await page.goto("/?user=beta-tester");
@@ -47,6 +16,9 @@ test("베타 사용자는 B variant와 베타 기능을 보고, 노출·클릭 �
   await expect(page.locator("#levelGuide")).toBeVisible();
   await expect(page.locator("#maintenance")).toBeVisible();
   await expect(page.locator("#experimentInfo")).toContainText("kpi_layout=B");
+  // B v2: 다음 레벨 안내 (사용자 시나리오 S1)
+  await expect(page.locator("#kpis")).toContainText("Elite까지 주 4.9회 더 배포");
+  await expect(page.locator("#kpis")).toContainText("최고 등급 유지 중");
 
   // 노출 이벤트
   await expect.poll(() => events.map((e) => e.event)).toContain("exposure");

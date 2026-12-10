@@ -12,6 +12,7 @@ import {
   leadTimesFor,
   levels,
   mean,
+  nextLevel,
   median,
   round,
   weeklySeries,
@@ -226,5 +227,33 @@ describe("formatSummary", () => {
     assert.match(summary, /최근 30일/);
     assert.match(summary, /\| Lead Time for Changes \| - \| - \|/);
     assert.match(summary, /\| Change Failure Rate \| - \| - \|/);
+  });
+});
+
+describe("nextLevel (다음 등급까지 남은 거리)", () => {
+  it("배포 빈도는 다음 등급까지 주당 더 필요한 횟수", () => {
+    assert.deepEqual(nextLevel("deploymentFrequency", 2.1), { level: "Elite", gap: 4.9, message: "Elite까지 주 4.9회 더 배포" });
+    assert.deepEqual(nextLevel("deploymentFrequency", 0), { level: "Medium", gap: 0.25, message: "Medium까지 주 0.25회 더 배포" });
+  });
+
+  it("리드 타임·MTTR은 다음 등급 기준보다 짧아지도록 줄여야 하는 시간", () => {
+    assert.deepEqual(nextLevel("leadTime", 30), { level: "Elite", gap: 6, message: "Elite까지 6시간 단축" });
+    assert.deepEqual(nextLevel("mttr", 2), { level: "Elite", gap: 1, message: "Elite까지 1시간 단축" });
+  });
+
+  it("변경 실패율은 줄여야 하는 %p", () => {
+    assert.deepEqual(nextLevel("changeFailureRate", 0.08), { level: "Elite", gap: 3, message: "Elite까지 실패율 3%p 감소" });
+  });
+
+  it("이미 Elite이거나 값이 없으면 null", () => {
+    assert.equal(nextLevel("deploymentFrequency", 9), null);
+    assert.equal(nextLevel("leadTime", 0.5), null);
+    assert.equal(nextLevel("mttr", null), null);
+  });
+
+  it("computeReport가 지표마다 next를 담는다", () => {
+    const report = computeReport({ repository: "o/r", deployments: [], incidents: [], now: NOW, windowDays: 30 });
+    assert.deepEqual(report.metrics.deploymentFrequency.next, { level: "Medium", gap: 0.25, message: "Medium까지 주 0.25회 더 배포" });
+    assert.equal(report.metrics.leadTime.next, null);
   });
 });

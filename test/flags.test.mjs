@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 
-import { FLAGS, assignVariant, bucket, buildEvent, evaluate, isEnabled } from "../worker/src/flags.mjs";
+import { FLAGS, assignVariant, bucket, buildEvent, countEvent, evaluate, experimentStats, isEnabled } from "../worker/src/flags.mjs";
 import { handle } from "../worker/src/index.mjs";
 
 const users = Array.from({ length: 10000 }, (_, i) => `user-${i}`);
@@ -105,5 +105,66 @@ describe("worker 플래그 엔드포인트", () => {
 
   it("chaos_health_failure가 켜지면 /health가 500", async () => {
     assert.equal((await call("/health", { env: { FLAG_CHAOS_HEALTH_FAILURE: "on" } })).status, 500);
+  });
+});
+
+// Workers KV를 흉내 낸 메모리 저장소 (list는 2개씩 끊어서 커서 처리까지 확인)
+function fakeKv() {
+  const store = new Map();
+  return {
+    store,
+    getWithMetadata: async (key) => ({ value: store.get(key)?.value ?? null, metadata: store.get(key)?.metadata ?? null }),
+    put: async (key, value, { metadata } = {}) => void store.set(key, { value, metadata }),
+    list: async ({ prefix, cursor }) => {
+      const keys = [...store.keys()].filter((k) => k.startsWith(prefix)).sort();
+      const start = Number(cursor ?? 0);
+      const page = keys.slice(start, start + 2).map((name) => ({ name, metadata: store.get(name).metadata }));
+      const done = start + 2 >= keys.length;
+      return { keys: page, list_complete: done, cursor: done ? undefined : String(start + 2) };
+    },
+  };
+}
+
+describe("실험 지표 집계 (KV)", () => {
+  const rec = (user, variant, event, at = "2026-12-10T01:00:00Z") => ({ user, variant, event, experiment: "kpi_layout", at });
+
+  it("날짜·variant·이벤트별로 세고, 시뮬레이션 사용자는 제외한다", async () => {
+    const kv = fakeKv();
+    await countEvent(kv, rec("u1", "A", "exposure"));
+    await countEvent(kv, rec("u2", "A", "exposure"));
+    await countEvent(kv, rec("u3", "B", "kpi_click", "2026-12-11T01:00:00Z"));
+    await countEvent(kv, rec("sim-0001", "B", "exposure"));
+    assert.equal(kv.store.get("kpi_layout:2026-12-10:A:exposure").metadata.count, 2);
+    assert.equal(kv.store.has("kpi_layout:2026-12-10:B:exposure"), false);
+
+    const stats = await experimentStats(kv, "kpi_layout");
+    assert.deepEqual(stats.totals, { A: { exposure: 2, kpi_click: 0 }, B: { exposure: 0, kpi_click: 1 } });
+    assert.deepEqual(stats.days.map((d) => d.date), ["2026-12-10", "2026-12-11"]);
+  });
+
+  it("KV가 없으면 집계는 건너뛰고 통계는 0", async () => {
+    await countEvent(undefined, rec("u1", "A", "exposure"));
+    const stats = await experimentStats(undefined, "kpi_layout");
+    assert.deepEqual(stats.totals.A, { exposure: 0, kpi_click: 0 });
+    assert.equal(await experimentStats(undefined, "nope"), null);
+  });
+
+  it("/api/events가 KV에 세고, /api/experiments/kpi_layout/stats로 읽는다", async () => {
+    const kv = fakeKv();
+    const env = { EXPERIMENT_KV: kv };
+    const post = (body) => handle(new Request("https://api.example/api/events", { method: "POST", body: JSON.stringify(body) }), { env });
+    assert.equal((await post({ user: "u9", experiment: "kpi_layout", event: "exposure" })).status, 202);
+    const res = await handle(new Request("https://api.example/api/experiments/kpi_layout/stats"), { env });
+    const stats = await res.json();
+    assert.equal(stats.storage, "kv");
+    const v = assignVariant("kpi_layout", "u9");
+    assert.equal(stats.totals[v].exposure, 1);
+    assert.equal((await handle(new Request("https://api.example/api/experiments/nope/stats"), { env })).status, 404);
+  });
+
+  it("KV 오류가 나도 이벤트는 202로 받는다", async () => {
+    const env = { EXPERIMENT_KV: { getWithMetadata: async () => { throw new Error("kv down"); } } };
+    const res = await handle(new Request("https://api.example/api/events", { method: "POST", body: JSON.stringify({ user: "u1", experiment: "kpi_layout", event: "exposure" }) }), { env });
+    assert.equal(res.status, 202);
   });
 });
