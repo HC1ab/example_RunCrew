@@ -65,3 +65,7 @@ export function sampleSizePerVariant({ baseline, mde, alpha = 0.05, power = 0.8 
     zAlpha * Math.sqrt(2 * avg * (1 - avg)) + zPower * Math.sqrt(baseline * (1 - baseline) + target * (1 - target));
   return Math.ceil((numerator * numerator) / (mde * mde));
 }
+
+export function srmCheck() {
+  throw new Error("not implemented");
+}

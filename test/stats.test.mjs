@@ -83,3 +83,22 @@ describe("4. 필요 표본 수 sampleSizePerVariant", () => {
     assert.throws(() => stats.sampleSizePerVariant({ baseline: 0.95, mde: 0.1 }), RangeError);
   });
 });
+
+describe("5. 표본 비율 불일치 검사 srmCheck", () => {
+  it("50:50 설계에서 100:100이면 정상", () => {
+    const r = stats.srmCheck([100, 100]);
+    assert.equal(r.chiSquare, 0);
+    assert.equal(r.mismatch, false);
+  });
+
+  it("50:50 설계에서 600:400이면 할당 오류로 본다", () => {
+    const r = stats.srmCheck([600, 400]);
+    close(r.chiSquare, 40);
+    assert.ok(r.pValue < 0.001);
+    assert.equal(r.mismatch, true);
+  });
+
+  it("설계 비율을 지정할 수 있다 (90:10)", () => {
+    assert.equal(stats.srmCheck([905, 95], [0.9, 0.1]).mismatch, false);
+  });
+});
