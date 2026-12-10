@@ -1,6 +1,6 @@
 {
   "repository": "HC1ab/example_RunCrew",
-  "generatedAt": "2026-12-10T00:09:10.992Z",
+  "generatedAt": "2026-12-10T00:10:13.732Z",
   "windowDays": 30,
   "metrics": {
     "deploymentFrequency": {
@@ -13,11 +13,11 @@
       "level": "Elite"
     },
     "changeFailureRate": {
-      "failedDeployments": 1,
+      "failedDeployments": 2,
       "incidents": 0,
-      "totalDeployments": 12,
-      "rate": 0.0833,
-      "level": "High"
+      "totalDeployments": 13,
+      "rate": 0.1538,
+      "level": "Low"
     },
     "mttr": {
       "resolvedIncidents": 0,
@@ -65,7 +65,7 @@
     {
       "weekStart": "2026-12-03",
       "success": 5,
-      "failure": 1
+      "failure": 2
     }
   ],
   "deployments": [
@@ -173,6 +173,14 @@
       "sha": "10563f92449f9d4b8f37b31c82052ed8829583f3",
       "createdAt": "2026-12-10T00:08:28Z",
       "finishedAt": "2026-12-10T00:08:42Z",
+      "state": "failure",
+      "leadTimeHours": null
+    },
+    {
+      "id": 8426823583,
+      "sha": "10563f92449f9d4b8f37b31c82052ed8829583f3",
+      "createdAt": "2026-12-10T00:09:43Z",
+      "finishedAt": "2026-12-10T00:09:56Z",
       "state": "failure",
       "leadTimeHours": null
     }
