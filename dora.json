@@ -1,6 +1,6 @@
 {
   "repository": "HC1ab/example_RunCrew",
-  "generatedAt": "2026-12-10T13:28:50.196Z",
+  "generatedAt": "2026-12-11T14:00:09.280Z",
   "windowDays": 30,
   "metrics": {
     "deploymentFrequency": {
@@ -40,42 +40,42 @@
   },
   "weekly": [
     {
-      "weekStart": "2026-10-15",
-      "success": 4,
-      "failure": 0
-    },
-    {
-      "weekStart": "2026-10-22",
+      "weekStart": "2026-10-16",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-10-29",
+      "weekStart": "2026-10-23",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-05",
+      "weekStart": "2026-10-30",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-12",
+      "weekStart": "2026-11-06",
+      "success": 0,
+      "failure": 0
+    },
+    {
+      "weekStart": "2026-11-13",
       "success": 6,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-19",
+      "weekStart": "2026-11-20",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-26",
+      "weekStart": "2026-11-27",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-12-03",
+      "weekStart": "2026-12-04",
       "success": 8,
       "failure": 3
     }
