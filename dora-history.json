@@ -404,5 +404,12 @@
     "leadTimeHours": 0.16,
     "changeFailureRate": 0.1765,
     "mttrHours": null
+  },
+  {
+    "date": "2026-12-13",
+    "deploymentsPerWeek": 3.27,
+    "leadTimeHours": 0.16,
+    "changeFailureRate": 0.1765,
+    "mttrHours": null
   }
 ]
