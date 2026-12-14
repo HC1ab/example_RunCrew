@@ -1,33 +1,33 @@
 {
   "repository": "HC1ab/example_RunCrew",
-  "generatedAt": "2026-12-13T12:05:05.349Z",
+  "generatedAt": "2026-12-14T12:55:38.354Z",
   "windowDays": 30,
   "metrics": {
     "deploymentFrequency": {
-      "total": 14,
-      "perWeek": 3.27,
+      "total": 9,
+      "perWeek": 2.1,
       "level": "High",
       "next": {
         "level": "Elite",
-        "gap": 3.73,
-        "message": "Elite까지 주 3.73회 더 배포"
+        "gap": 4.9,
+        "message": "Elite까지 주 4.9회 더 배포"
       }
     },
     "leadTime": {
-      "medianHours": 0.16,
+      "medianHours": 0.27,
       "level": "Elite",
       "next": null
     },
     "changeFailureRate": {
       "failedDeployments": 3,
       "incidents": 0,
-      "totalDeployments": 17,
-      "rate": 0.1765,
+      "totalDeployments": 12,
+      "rate": 0.25,
       "level": "Low",
       "next": {
         "level": "Medium",
-        "gap": 2.65,
-        "message": "Medium까지 실패율 2.65%p 감소"
+        "gap": 10,
+        "message": "Medium까지 실패율 10%p 감소"
       }
     },
     "mttr": {
@@ -40,92 +40,47 @@
   },
   "weekly": [
     {
-      "weekStart": "2026-10-18",
+      "weekStart": "2026-10-19",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-10-25",
+      "weekStart": "2026-10-26",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-01",
+      "weekStart": "2026-11-02",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-08",
+      "weekStart": "2026-11-09",
       "success": 6,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-15",
+      "weekStart": "2026-11-16",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-22",
+      "weekStart": "2026-11-23",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-29",
+      "weekStart": "2026-11-30",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-12-06",
+      "weekStart": "2026-12-07",
       "success": 8,
       "failure": 3
     }
   ],
   "deployments": [
-    {
-      "id": 7786913026,
-      "sha": "f446756d53e1941238fa1a199558a42deb172d95",
-      "createdAt": "2026-11-14T11:30:39Z",
-      "finishedAt": "2026-11-14T11:30:54Z",
-      "state": "success",
-      "commitCount": 6,
-      "leadTimeHours": 0.06
-    },
-    {
-      "id": 7786985714,
-      "sha": "afbe83ae050eba7d99881d7a087634cb58292dcd",
-      "createdAt": "2026-11-14T11:37:21Z",
-      "finishedAt": "2026-11-14T11:37:36Z",
-      "state": "success",
-      "commitCount": 6,
-      "leadTimeHours": 0.05
-    },
-    {
-      "id": 7787052684,
-      "sha": "6c23ad6c3c526a541cec1e5338a83189ced41b57",
-      "createdAt": "2026-11-14T11:44:01Z",
-      "finishedAt": "2026-11-14T11:44:23Z",
-      "state": "success",
-      "commitCount": 6,
-      "leadTimeHours": 0.07
-    },
-    {
-      "id": 7787320073,
-      "sha": "1b2a67e0e879ced425560bb0ba2fae4694c07198",
-      "createdAt": "2026-11-14T12:09:17Z",
-      "finishedAt": "2026-11-14T12:09:37Z",
-      "state": "success",
-      "commitCount": 7,
-      "leadTimeHours": 0.16
-    },
-    {
-      "id": 7787549359,
-      "sha": "da6df50b4bc684abe5a2e9da212922a207d95e58",
-      "createdAt": "2026-11-14T12:28:39Z",
-      "finishedAt": "2026-11-14T12:28:59Z",
-      "state": "success",
-      "commitCount": 25,
-      "leadTimeHours": 0.21
-    },
     {
       "id": 7799465928,
       "sha": "43605c14ace728cea1af7af2cd9fce1dd1722263",
