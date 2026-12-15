@@ -1,33 +1,33 @@
 {
   "repository": "HC1ab/example_RunCrew",
-  "generatedAt": "2026-12-14T12:55:38.354Z",
+  "generatedAt": "2026-12-15T18:45:37.698Z",
   "windowDays": 30,
   "metrics": {
     "deploymentFrequency": {
-      "total": 9,
-      "perWeek": 2.1,
+      "total": 8,
+      "perWeek": 1.87,
       "level": "High",
       "next": {
         "level": "Elite",
-        "gap": 4.9,
-        "message": "Elite까지 주 4.9회 더 배포"
+        "gap": 5.13,
+        "message": "Elite까지 주 5.13회 더 배포"
       }
     },
     "leadTime": {
-      "medianHours": 0.27,
+      "medianHours": 0.25,
       "level": "Elite",
       "next": null
     },
     "changeFailureRate": {
       "failedDeployments": 3,
       "incidents": 0,
-      "totalDeployments": 12,
-      "rate": 0.25,
+      "totalDeployments": 11,
+      "rate": 0.2727,
       "level": "Low",
       "next": {
         "level": "Medium",
-        "gap": 10,
-        "message": "Medium까지 실패율 10%p 감소"
+        "gap": 12.27,
+        "message": "Medium까지 실패율 12.27%p 감소"
       }
     },
     "mttr": {
@@ -40,56 +40,47 @@
   },
   "weekly": [
     {
-      "weekStart": "2026-10-19",
+      "weekStart": "2026-10-20",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-10-26",
+      "weekStart": "2026-10-27",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-02",
+      "weekStart": "2026-11-03",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-09",
+      "weekStart": "2026-11-10",
       "success": 6,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-16",
+      "weekStart": "2026-11-17",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-23",
+      "weekStart": "2026-11-24",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-30",
-      "success": 0,
+      "weekStart": "2026-12-01",
+      "success": 3,
       "failure": 0
     },
     {
-      "weekStart": "2026-12-07",
-      "success": 8,
+      "weekStart": "2026-12-08",
+      "success": 5,
       "failure": 3
     }
   ],
   "deployments": [
-    {
-      "id": 7799465928,
-      "sha": "43605c14ace728cea1af7af2cd9fce1dd1722263",
-      "createdAt": "2026-11-15T06:12:06Z",
-      "finishedAt": "2026-11-15T06:12:27Z",
-      "state": "success",
-      "commitCount": 3,
-      "leadTimeHours": 17.28
-    },
     {
       "id": 8371369663,
       "sha": "bb43ee5848936314373ed2684282332e443e8447",
