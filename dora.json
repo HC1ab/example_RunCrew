@@ -1,6 +1,6 @@
 {
   "repository": "HC1ab/example_RunCrew",
-  "generatedAt": "2026-12-27T04:44:18.265Z",
+  "generatedAt": "2026-12-28T05:10:06.560Z",
   "windowDays": 30,
   "metrics": {
     "deploymentFrequency": {
@@ -20,62 +20,66 @@
     },
     "changeFailureRate": {
       "failedDeployments": 3,
-      "incidents": 0,
+      "incidents": 1,
       "totalDeployments": 11,
-      "rate": 0.2727,
+      "rate": 0.3636,
       "level": "Low",
       "next": {
         "level": "Medium",
-        "gap": 12.27,
-        "message": "Medium까지 실패율 12.27%p 감소"
+        "gap": 21.36,
+        "message": "Medium까지 실패율 21.36%p 감소"
       }
     },
     "mttr": {
-      "resolvedIncidents": 0,
+      "resolvedIncidents": 1,
       "openIncidents": 0,
-      "meanHours": null,
-      "level": null,
-      "next": null
+      "meanHours": 7.56,
+      "level": "High",
+      "next": {
+        "level": "Elite",
+        "gap": 6.56,
+        "message": "Elite까지 6.56시간 단축"
+      }
     }
   },
   "weekly": [
     {
-      "weekStart": "2026-11-01",
+      "weekStart": "2026-11-02",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-08",
-      "success": 5,
+      "weekStart": "2026-11-09",
+      "success": 6,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-15",
-      "success": 1,
-      "failure": 0
-    },
-    {
-      "weekStart": "2026-11-22",
+      "weekStart": "2026-11-16",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-11-29",
+      "weekStart": "2026-11-23",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-12-06",
+      "weekStart": "2026-11-30",
+      "success": 0,
+      "failure": 0
+    },
+    {
+      "weekStart": "2026-12-07",
       "success": 8,
       "failure": 3
     },
     {
-      "weekStart": "2026-12-13",
+      "weekStart": "2026-12-14",
       "success": 0,
       "failure": 0
     },
     {
-      "weekStart": "2026-12-20",
+      "weekStart": "2026-12-21",
       "success": 0,
       "failure": 0
     }
@@ -178,5 +182,14 @@
       "leadTimeHours": 0.04
     }
   ],
-  "incidents": []
+  "incidents": [
+    {
+      "number": 92,
+      "title": "🚨 서비스 헬스체크 실패",
+      "url": "https://github.com/HC1ab/example_RunCrew/issues/92",
+      "createdAt": "2026-12-27T06:10:56Z",
+      "closedAt": "2026-12-27T13:44:43Z",
+      "recoveryHours": 7.56
+    }
+  ]
 }
